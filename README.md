@@ -1,362 +1,446 @@
-# MergeXcybe Toolkit
+# MergeXcybe
 
-MergeXcybe turns a stable Linux distribution (Ubuntu, Debian, Fedora, Linux
-Mint) into a single-command security lab covering three domains -
-**Penetration Testing**, **Digital Forensics**, and **Reverse Engineering**
-- without the instability of a dedicated security distro.
+<p align="center">
+  <strong>A Unified Linux Cybersecurity Toolkit</strong>
+</p>
 
-## Project status
-This is the Week 1-2 scaffold from the development plan: installer,
-directory layout, CLI skeleton, and the tool manifests for all three
-domains, organised Parrot-OS-style. Payload content is synced from the
-project's own [Payloads repository](https://github.com/mohammedsamisami/Payloads)
-rather than being duplicated here.
+<p align="center">
+  Automate the setup and management of security tools across Penetration Testing, Digital Forensics, and Reverse Engineering.
+</p>
 
-## Quick start (Ubuntu 24.04 LTS)
+<p align="center">
+  <a href="https://github.com/mohammedsamisami/MergeXcybe">GitHub Repository</a> •
+  <a href="https://github.com/mohammedsamisami/Payloads">Payload Library</a>
+</p>
+
+![Python](https://img.shields.io/badge/Python-3-blue?logo=python)
+![Platform](https://img.shields.io/badge/Platform-Linux-green?logo=linux)
+![Interface](https://img.shields.io/badge/Interface-CLI%20%7C%20TUI-purple)
+![Status](https://img.shields.io/badge/Status-Active%20Development-orange)
+
+---
+
+## Overview
+
+**MergeXcybe** is an open-source cybersecurity toolkit designed to transform supported Linux distributions into an organised security research and testing environment.
+
+Instead of switching between multiple specialised security distributions, MergeXcybe provides a unified platform for installing, managing, and accessing security tools through a command-line interface (CLI) and an interactive terminal dashboard (TUI).
+
+The project focuses on three core domains:
+
+- **Penetration Testing** – Reconnaissance, vulnerability assessment, and security testing.
+- **Digital Forensics** – Digital evidence examination and forensic investigation.
+- **Reverse Engineering** – Static and dynamic analysis of software and binaries.
+
+MergeXcybe aims to simplify cybersecurity lab deployment while maintaining the flexibility of a general-purpose Linux environment.
+
+## Project Status
+
+MergeXcybe currently includes:
+
+- Automated Linux installation and environment setup.
+- Unified command-line interface.
+- Interactive Textual-based terminal dashboard.
+- Domain-based security tool manifests.
+- Tool installation, update, and execution management.
+- Isolated Python environments for Python-based tools.
+- GRC frameworks and cybersecurity resource libraries.
+- External payload library integration.
+- Installation hardening and automated test coverage.
+
+The project is under active development. Additional modules and capabilities are planned for future releases.
+
+## Supported Domains
+
+| Domain | Description |
+|---|---|
+| Penetration Testing | Security assessment and vulnerability testing |
+| Digital Forensics | Digital investigation and evidence analysis |
+| Reverse Engineering | Static and dynamic software analysis |
+
+## Supported Linux Distributions
+
+- Ubuntu
+- Debian
+- Fedora
+- Linux Mint
+
+**Primary installation documentation:** Ubuntu 24.04 LTS.
+
+## Features
+
+- **Unified Security Environment:** Manage tools across three cybersecurity domains.
+- **Automated Installation:** Install security tools through a centralised installer.
+- **Interactive Dashboard:** Navigate tools through a Textual terminal interface.
+- **Command-Line Interface:** Perform tool management directly from the terminal.
+- **Isolated Python Environments:** Reduce dependency conflicts between Python-based tools.
+- **Resource-Limited Execution:** Run supported commands with configurable CPU, memory, and time limits.
+- **GRC Library:** Browse cybersecurity governance, risk, and compliance frameworks.
+- **Resource Library:** Access curated security documentation and learning resources.
+- **Audit Logging:** Maintain records of supported tool execution activities.
+
+## Installation
+
+### Requirements
+
+- A supported Linux distribution.
+- Python 3.
+- Git.
+- Internet connectivity.
+- Root privileges for system-level tool installation.
+
+### Quick Start
 
 ```bash
-git clone <this-repo-url> mergexcybe-toolkit
-cd mergexcybe-toolkit
+git clone https://github.com/mohammedsamisami/MergeXcybe.git
+cd MergeXcybe
 sudo ./install.sh
 ```
 
+### Installer Operations
+
 The installer will:
-1. Detect your distro/package manager
-2. Install core build dependencies (skip-if-exists)
-3. Create `/opt/mergexcybe/` with the tools/payloads/scripts/logs layout
-4. Install the `mergexcybe` CLI in editable mode (rebuilding its virtualenv first if an older
-   run left it with conflicting packages)
-5. Clone the community payload library
-6. Install every tool listed in `mergexcybe/domains/*.json`
 
-It is safe to run again at any time: tools that are already installed or already cloned are
-skipped, and a broken third-party apt source left by an earlier run is removed first.
+1. Detect your distribution and package manager.
+2. Install core build dependencies.
+3. Create the `/opt/mergexcybe/` directory structure.
+4. Install the `mergexcybe` CLI in its isolated virtual environment.
+5. Clone the community payload library.
+6. Install tools registered in `mergexcybe/domains/*.json`.
 
-## CLI usage
+The installer is designed to be rerunnable. Existing installations and cloned repositories are handled without unnecessarily repeating completed work.
+
+## Command-Line Interface (CLI)
 
 ```bash
-mergexcybe list                    # all tools + install status
-mergexcybe list --domain pentest   # filter by domain (pentest/forensics/reversing)
-mergexcybe install nmap            # install a single tool
-mergexcybe run nmap -sV target.com # run inside the resource-limited wrapper
-mergexcybe update                  # update everything already installed
-mergexcybe                         # open the dashboard (see "Dashboard (TUI)")
+mergexcybe list
+mergexcybe list --domain pentest
+mergexcybe install nmap
+mergexcybe run nmap -sV target.com
+mergexcybe update
+mergexcybe
 ```
 
-## Dashboard (TUI)
+| Command | Description |
+|---|---|
+| `mergexcybe list` | List available tools and installation status |
+| `mergexcybe list --domain pentest` | Filter tools by domain |
+| `mergexcybe install nmap` | Install a specific tool |
+| `mergexcybe run nmap -sV target.com` | Execute a tool with resource limits |
+| `mergexcybe update` | Update installed tools |
+| `mergexcybe` | Launch the interactive dashboard |
 
-`mergexcybe` with no subcommand opens a Textual dashboard. **Pick a tool, click it, and it
-opens in a new terminal window**, so you use it exactly as you normally would. The dashboard
-can also install, update and refresh tools, and run them inside itself with live output.
-It is a front-end for the **same backend the CLI uses** (manifests in
-`mergexcybe/domains/*.json`), and it can only open tools that are registered in a manifest.
+Supported domain filters: `pentest`, `forensics`, and `reversing`.
 
-The MergeXcybe banner sits at the top of the sidebar, above the navigation list. A terminal cannot
-show a bitmap, so it is drawn as colour block-art from `assets/mergexcybe-banner.jpg`, with the name
-and tagline as real text so they stay readable at that size. It is stored as plain data in
-`mergexcybe/tui/banner.py` (no image library needed at run time). To change it, replace the image
-and run `python3 scripts/render_banner.py` (needs Pillow; add `--preview out.png` to see the result).
+## Interactive Terminal Dashboard (TUI)
 
-### How to run the TUI
+Running `mergexcybe` without a subcommand launches the Textual-based terminal dashboard.
+
+The dashboard provides:
+
+- Centralised security tool registry.
+- Domain-based navigation.
+- Tool installation and reinstallation.
+- Tool updates and status refresh.
+- External terminal launching.
+- In-dashboard execution with live output.
+- Configurable CPU, memory, and timeout limits.
+- Payload library browser.
+- GRC frameworks library.
+- Cybersecurity resources library.
+- Process management and audit logging.
+
+The dashboard uses the same backend and tool manifests as the CLI.
+
+### Running the TUI in Development
 
 ```bash
-# one-time setup (no root needed)
-python3 -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -e .
-export MERGEXCYBE_HOME="$PWD/.mergexcybe-dev"   # optional: keeps logs out of /opt
-
-# open the dashboard - either of these:
-mergexcybe --no-banner            # (without --no-banner the startup banner plays first)
+export MERGEXCYBE_HOME="$PWD/.mergexcybe-dev"
 python -m mergexcybe.tui.app
 ```
 
-Running tools works as a normal user. **Installing** system packages needs root, so
-start the dashboard with sudo if you want to install or update from it (the venv
-path matters, because `sudo` does not see your activated venv):
+To launch the installed dashboard with administrative privileges:
 
 ```bash
 sudo "$(command -v mergexcybe)" --no-banner
 ```
 
-The sidebar shows `PRIV: ROOT` or `PRIV: USER` so you can tell which you have.
+### Launching Security Tools
 
-### How to open a tool from the UI (the simple way)
+1. Press `2` to open the tool registry.
+2. Press `3`, `4`, or `5` to open a specific domain.
+3. Use the search box or arrow keys to find a tool.
+4. Select a tool and press `Enter` to open it in a terminal window.
 
-1. Press `2` for the registry (or `3` / `4` / `5` for one domain). Use the mouse or the
-   arrow keys, or press `/` and type to search by name, category or description.
-2. **Click a tool** (or press `Enter` on it). A new terminal window opens with the tool.
+The dashboard can launch tools in separate terminal windows or fall back to the current terminal when a graphical terminal is unavailable.
 
-The window looks like you typed the command yourself: it shows `$ nmap --help` and the tool's real
-**help** (each tool uses the right flag from the manifest: `nikto -Help`, `r2 -h`, `fls -h`, and so on),
-then leaves you in your normal shell, in your home directory, with the manifest's example command printed
-above the prompt. Just type the full command (`nmap -sV -T4 target`). Type `exit` to close the window. The
-window is independent of the dashboard: closing the dashboard does not close it. GUI/server tools with no
-safe command-line help (Ghidra, Autopsy, Guymager, pwndbg) are **not started**: the window just says so
-and gives you a shell.
+### Executing Tools with Resource Limits
 
-This is your own terminal. **No CPU/memory/time limits are applied** (those apply to `mergexcybe run` and to
-"RUN HERE" below). Opening a tool is recorded in the audit log.
+Select a tool, press `d`, and choose **RUN HERE**.
 
-**If a separate window can't be opened** (SSH, a bare console, no desktop, a terminal that won't start), the
-tool opens **in the terminal you are already in**: the dashboard steps aside, the tool shows its help and
-you get a shell with a line explaining why; type `exit` to come back to the dashboard.
+The execution dialog supports:
 
-Which terminal is used: `$MERGEXCYBE_TERMINAL` or `$TERMINAL` if set, otherwise the first one that works of
-`x-terminal-emulator`, `gnome-terminal`, `kgx` (GNOME Console), `ptyxis`, `konsole`, `xfce4-terminal`,
-`qterminal`, `mate-terminal`, `lxterminal`, `terminator`, `tilix`, `kitty`, `alacritty`, `wezterm`, `foot`,
-`terminology`, `sakura`, `roxterm`, `st`, `xterm`, `urxvt`. mergexcybe checks that the window really started
-the command, and if one doesn't it tries the next. Inside tmux with no display it opens a tmux window.
+- Configurable CPU limits.
+- Configurable memory limits.
+- Execution timeouts.
+- Live stdout and stderr output.
+- Process termination.
+- Execution audit logging.
 
-If you start the dashboard with `sudo`, some terminals may refuse to open a window as root. The simplest
-setup is to run the dashboard as your normal user and use `sudo` inside the terminal for tools that need it
-(for example `sudo nmap -sS target`).
+Default limits:
 
-A tool that is **missing** opens its install dialog instead. Press `d` on any tool for its **details**: domain,
-category, status, executable and where it resolves, install methods, description, example usage and safety
-notes, all from the manifest, with these buttons: **OPEN TERMINAL**, **RUN HERE**, **INSTALL / REINSTALL**,
-**HELP**, **CLOSE**. On the dashboard, **RUN TOOL** opens a picker of installed tools and then opens your
-choice in a terminal.
+| Resource | Default |
+|---|---:|
+| CPU limit | 300 seconds |
+| Memory limit | 1024 MB |
+| Timeout | 600 seconds |
 
-**Something not opening?** Run `python -m mergexcybe.tui.launcher` to see what was detected on your machine
-(display, session type, terminals found), and `python -m mergexcybe.tui.launcher --test` to open a test
-window in every terminal found and see which ones work. If the dashboard picked a terminal you don't want,
-set `MERGEXCYBE_TERMINAL` (for example `export MERGEXCYBE_TERMINAL=xfce4-terminal`).
+Arguments are passed directly to the executable rather than through a shell.
 
-### How to run a tool inside the dashboard (with limits and live output)
+### Managing Tool Installation
 
-Press `d` on a tool and choose **RUN HERE** . Type the **arguments** (for example `-sV -T4 192.168.56.101`) and adjust the limits if
-needed. The defaults are the CLI's: CPU limit **300** s, memory limit **1024** MB, timeout **600** s.
-Press `Enter` in the arguments box or click **RUN**; the **execution console** shows stdout/stderr live.
-**HELP** in the details runs the tool's help flag (`--help` unless the manifest says otherwise via
-`help_args`; it is disabled for GUI/interactive tools that have no safe non-interactive help).
+The dashboard supports:
 
-Arguments are split like a shell would split them (quotes work) but are **never passed to a shell**:
-`;`, `|`, `&&` and `$(...)` are just literal characters, so nothing you type can run a second command.
-These runs use the same CPU, memory and wall-clock limits as `mergexcybe run` and are recorded in the
-same audit log.
+- Installing individual tools.
+- Installing all missing tools.
+- Reinstalling existing tools.
+- Updating installed tools.
+- Viewing installation output.
+- Tracking installation status.
 
-### How to install a tool from the UI
+System-level package installation requires root privileges.
 
-1. Open a tool whose status is **MISSING** (select it and press `Enter`).
-2. Press **INSTALL TOOL**. A confirmation shows the tool and the exact command that will
-   run, for example `apt-get install -y sqlmap`. Nothing is installed until you confirm.
-3. Press **INSTALL**. The installation console streams the installer's output and the
-   status columns and dashboard counters update when it finishes.
+### Process Management
 
-Other ways in: `i` (or **INSTALL MISSING** on the dashboard) installs every missing tool
-in one job; **REINSTALL** in the details of an installed tool forces a reinstall; `u` (or
-**UPDATE INSTALLED TOOLS**) force-reinstalls every installed tool, exactly like
-`mergexcybe update`. Both ask for confirmation first. Only one install/update runs at a time.
+Tools running in the dashboard can be stopped through the execution console.
 
-If you are not root the confirmation says so, and apt/dnf/pacman will refuse (the error is
-shown in the console). Restart with `sudo` as shown above.
+- `Ctrl+C` stops tools running in external terminals.
+- `STOP PROCESS` or `s` stops dashboard-managed jobs.
+- `Esc` returns to the previous screen.
+- Running jobs can be reopened through the Activity section.
 
-### How to stop a running tool
-
-Tools opened in a **terminal window** are stopped like any program there (`Ctrl+C`, or close the
-window). For a tool running **inside the dashboard**, in the execution console press **STOP PROCESS** (or `s`). The tool gets SIGTERM, and
-SIGKILL after 3 seconds if it ignores it. The whole process group is stopped, so child
-processes die too, the process is reaped (no zombies), and the status becomes `STOPPED`.
-Stopping an *installer* asks for an extra confirmation, because interrupting a package
-manager can leave packages half-configured.
-
-**BACK** (or `Esc`) leaves the console **without** stopping the job. Running jobs are
-counted on the dashboard (RUNNING) and listed under ACTIVITY; press `Enter` on a row to
-reopen its console. Quitting while jobs are running asks for confirmation and then stops them.
-
-### Refreshing status
-
-Press `r` (or **REFRESH STATUS** / **REFRESH**) to re-check which tools are on `PATH`.
-It also happens automatically after every install or update.
-
-### Keyboard shortcuts
+### Keyboard Shortcuts
 
 | Key | Action |
-| --- | --- |
+|---|---|
 | `1` | Dashboard |
-| `2` | Tool Registry (all domains) |
+| `2` | Tool Registry |
 | `3` | Penetration Testing |
 | `4` | Digital Forensics |
 | `5` | Reverse Engineering |
-| `/` | Focus the search box (then `Enter` or `Esc` returns to the list) |
-| `Enter` / click | Open the selected tool in a new terminal (registry); missing tool: install dialog; in ACTIVITY: reopen the job's console |
-| `d` | Details of the selected tool (buttons: open terminal, run here, install, help) |
-| `r` | Refresh installation status |
-| `i` | Install all missing tools (asks first) |
-| `u` | Update all installed tools (asks first) |
-| `p` | Payload library (synced from the Payloads repo) |
-| `g` | GRC frameworks library (NIST, ISO, CIS, privacy law ... with PDF links) |
-| `e` | Resources library (free books, guides, knowledge repos, curated lists) |
-| `q` | Quit (asks first if something is running) |
-| `s` / `c` / `Esc` | In the console: stop / clear output / back |
-| `y` / `n` / `Esc` | In a confirmation: confirm / cancel / cancel |
+| `/` | Search |
+| `Enter` | Select or open |
+| `d` | Tool details |
+| `r` | Refresh status |
+| `i` | Install missing tools |
+| `u` | Update installed tools |
+| `p` | Payload library |
+| `g` | GRC library |
+| `e` | Resources library |
+| `q` | Quit |
+| `s` | Stop running process |
+| `c` | Clear console |
+| `Esc` | Go back |
 
-The number keys, `/`, `d`, `r`, `i`, `u`, `p`, `g` and `e` act on the dashboard only; they are disabled while a
-dialog or the console is open. Everything is also clickable.
+## GRC and Resources Libraries
 
-### GRC and Resources (reading material)
+MergeXcybe includes two read-only reference libraries accessible through the dashboard.
 
-Two read-only reference libraries, opened from the dashboard's **GRC** and **RESOURCES** buttons
-(or `g` / `e`). Both work like the payload browser: **category -> entry -> details**, `Enter`
-goes in, `Esc` goes back.
+### Governance, Risk and Compliance (GRC)
 
-* **GRC** lists governance / risk / compliance frameworks and standards: AI governance and risk
-  (NIST AI RMF, MITRE ATLAS, EU AI Act ...), cybersecurity and risk management (NIST CSF 2.0,
-  SP 800-53 / 37 / 30, ISO 27001 / 27002 / 31000, CIS Controls) and privacy (NIST Privacy
-  Framework, India DPDP Act). The details dialog has **OPEN PDF** (where a free, direct PDF
-  exists) and **OPEN OFFICIAL PAGE**.
-* **RESOURCES** lists free books, OWASP guides, knowledge repos (HackTricks, PayloadsAllTheThings
-  ...) and curated "awesome" lists, each with an **OPEN LINK** button.
+The GRC library includes references to:
 
-Things to know:
+- NIST AI Risk Management Framework.
+- MITRE ATLAS.
+- EU AI Act.
+- NIST Cybersecurity Framework.
+- NIST SP 800 series.
+- ISO 27001, ISO 27002 and ISO 31000.
+- CIS Controls.
+- NIST Privacy Framework.
+- India Digital Personal Data Protection Act.
 
-* ISO standards are paid. They are listed with their official page only - the dashboard never
-  presents a paid standard as a free PDF.
-* The GRC list has a **LINK CHECK** column. `checked` is what the source list recorded as
-  checked; `unchecked` means it was recorded from memory - treat those as a starting point.
-  Links can change over time; the official page is the fallback.
-* OPEN uses `xdg-open`, so it needs a desktop session. Over SSH, or under `sudo` without
-  `DISPLAY`, nothing is launched (a text browser would take over the dashboard's terminal);
-  the link is printed in the dialog instead, so you can select and copy it.
-* Only `http(s)` links are ever opened.
-* To add or fix an entry, edit `mergexcybe/library/grc.json` or `mergexcybe/library/resources.json`
-  (same fields as the existing rows; `"verified": true` only for a link you have actually
-  checked). No code change is needed. An entry without a name or an `http(s)` link is skipped.
+### Cybersecurity Resources
 
-### Things to know
+The resources library provides access to:
 
-* The dashboard's own console ("RUN HERE") is **not a terminal**: stdin is closed and there is no TTY, so
-  interactive or full-screen tools (`gdb` sessions, `testdisk`, GUI tools such as Ghidra/Guymager) are not
-  usable there. Open those in a terminal window instead (click the tool).
-* Output arrives as the tool flushes it. Some tools buffer when writing to a pipe, so their
-  output can appear in bursts rather than line by line. That is the tool's behaviour.
-* The memory limit is `RLIMIT_AS` (address space), as in the CLI. It counts reserved address
-  space, not just resident memory, so a tool that maps a lot (a JVM such as Ghidra, for example)
-  may fail to start under 1024 MB; raise it in the run dialog if you see an out-of-memory error.
-* The console keeps the last 20,000 lines per job.
-* In the **CLI**, `mergexcybe run nmap --help` prints the CLI's own help, because Click
-  handles `--help` itself. Use `mergexcybe run nmap -- --help` to send it to the tool. The
-  dashboard has no such quirk.
+- Free cybersecurity books.
+- OWASP documentation.
+- HackTricks.
+- PayloadsAllTheThings.
+- Security research repositories.
+- Curated cybersecurity resource collections.
 
-### Running the installer as a normal user, and reading the result
+The libraries support browsing by category, entry and details, with links to official documentation and available resources.
 
-Some installs are system-wide: apt packages, `go install` (into `/usr/local/bin`), third-party apt
-repositories, and install scripts that use `cargo install --root /usr/local`, system `gem` or
-`npm -g`. They **cannot work without root**. If the dashboard shows `PRIV: USER`, bulk install warns
-at the start, skips the apt / go / apt-repository tools with one clear line each (instead of running
-them to fail), and reports them as **need root**. Start with `sudo mergexcybe` to install those; if you
-keep MergeXcybe somewhere other than `/opt/mergexcybe`, use
-`sudo --preserve-env=MERGEXCYBE_HOME mergexcybe` (sudo drops the environment by default).
+## Installation Architecture
 
-When a bulk install ends, the console groups failures **by cause** (for example "git repository not
-found", "needs root", "build failed - missing compiler or development headers") and, for tools that
-installed but are not on `PATH`, says which commands their package actually provides. The same
-information is saved to `<MERGEXCYBE_HOME>/logs/last-install-report.txt`, so it can be read or sent as
-text. Routine progress that pip, git and apt print on stderr is no longer painted red; only
-error-looking lines are.
+MergeXcybe uses separate environments to reduce dependency conflicts.
 
-`MERGEXCYBE_HOME` also relocates the install commands and notes in the manifests (a few hard-coded
-`/opt/mergexcybe`), so the whole toolkit can live on another disk.
+### Python Tool Isolation
 
-### Re-running installs, and what each install method does
+Python-based security tools are installed into individual virtual environments:
 
-* **Source checkouts (git).** A tool installed by cloning goes to `/opt/mergexcybe/tools/<name>`.
-  Running the installer again never fails with "destination path already exists": an existing
-  checkout is skipped (or updated with `git pull --ff-only`), and a clone that fails or is
-  stopped leaves nothing half-written behind. A transient network error is retried with a short
-  back-off. A checkout is a source tree, not a command on `PATH`, so the dashboard shows it as
-  **CLONED** (counted as present, with its location in the tool's details), not INSTALLED; build
-  and run it from its own README. `UPDATE INSTALLED TOOLS` runs `git pull` on every checkout.
-* **Reading the dashboard.** `INSTALLED` = the command is on `PATH` (runnable). `CLONED` = a source
-  checkout is present. `MISSING` = neither. The INSTALLED card counts both present kinds; the
-  registry shows which is which. At the end of a bulk install the console reports what actually
-  happened (for example "453 processed: 61 installed, 286 already cloned, 31 set up but not
-  detected on PATH, 72 failed") and lists the tools that failed or were not detected.
-* **Python tools (pip).** Each gets its **own virtualenv** under `/opt/mergexcybe/pytools/<name>`
-  and its console scripts are linked into `/usr/local/bin` (an existing command of the same name
-  is never overwritten). They no longer share one environment, so they cannot conflict with each
-  other or with the dashboard's own packages.
-* **Third-party apt repositories (Kismet, osquery).** The signing key is downloaded and checked to
-  be a real OpenPGP key, the repository is probed on its own, and if apt cannot verify it the
-  change is rolled back, so one bad repository cannot make every later `apt-get update` fail.
-* **Toolchains.** Tools installed with `npm`, `gem`, `cargo`, `go`, `pipx` or `snap` report
-  "needs 'npm' ..., which is not installed" up front when that toolchain is missing.
+```text
+/opt/mergexcybe/
+├── venv/
+├── pytools/
+│   ├── tool-name/
+│   └── another-tool/
+├── tools/
+├── payloads/
+├── scripts/
+└── logs/
+```
 
-`sudo MERGEXCYBE_RESET_VENV=1 ./install.sh` rebuilds the dashboard's own virtualenv even if it looks
-healthy (tools in `pytools/` and `tools/` are untouched).
+Each Python tool receives its own environment. This prevents its dependencies from interfering with the dashboard or other Python tools.
 
-### Tests
+### Ubuntu 24.04 and PEP 668
+
+The installer avoids installing packages into Ubuntu's externally managed system Python.
+
+- The main application uses `/opt/mergexcybe/venv/`.
+- Python security tools use isolated environments under `/opt/mergexcybe/pytools/`.
+- The installer does not use `--break-system-packages`.
+
+### Installation Hardening
+
+The installer includes handling for:
+
+- Existing Git checkouts.
+- Repository clone and update operations.
+- Isolated Python environments.
+- Third-party APT repository configuration.
+- Signing-key validation.
+- Missing toolchains.
+- Installation failure reporting.
+
+## Project Structure
+
+```text
+MergeXcybe/
+│
+├── install.sh
+├── README.md
+├── CHANGELOG.md
+├── pyproject.toml
+├── requirements.txt
+│
+├── mergexcybe/
+│   ├── cli.py
+│   │
+│   ├── core/
+│   │   ├── distro.py
+│   │   ├── helpers.py
+│   │   ├── installer.py
+│   │   ├── library.py
+│   │   ├── logger.py
+│   │   ├── manifest.py
+│   │   ├── payloads.py
+│   │   └── runner.py
+│   │
+│   ├── domains/
+│   │   ├── forensics.json
+│   │   ├── pentest.json
+│   │   └── reversing.json
+│   │
+│   ├── library/
+│   │   ├── grc.json
+│   │   └── resources.json
+│   │
+│   ├── tui/
+│   ├── ui/
+│   └── workflows/
+│
+├── assets/
+├── scripts/
+└── tests/
+```
+
+## Testing
+
+Run the test suite from the project directory:
 
 ```bash
 pip install pytest
 pytest tests
 ```
 
-The tests drive the real app with Textual's `Pilot` against real subprocesses (fake tools on
-a private `PATH`, and real `nmap` if it is installed). They need Linux.
+The tests cover backend functionality, installation helpers, tool management, dashboard interactions, banner generation and reference libraries.
 
-`tests/test_installer_hardening.py` covers the install helpers (git clone-or-update, isolated pip
-environments, apt repositories) with real git repositories, real virtualenvs and a fake `apt-get`;
-it needs only the core modules, not Textual.
+Linux is required for the full test suite.
 
-`tests/test_banner.py` checks the banner is exactly as wide as the sidebar, that the name and tagline are
-real text, and that the committed `banner.py` is what the generator produces.
-
-`tests/test_library.py` covers the GRC / Resources data, the loaders and the link opener
-(it runs a real fake `xdg-open`); the dashboard side of those two buttons is in
-`tests/test_tui.py` (`test_grc_*`, `test_resources_*`, ...).
-
-## Local development (no root required)
+## Local Development
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+git clone https://github.com/mohammedsamisami/MergeXcybe.git
+cd MergeXcybe
+
+python3 -m venv .venv
+source .venv/bin/activate
+
 pip install -e .
-export MERGEXCYBE_HOME="$PWD/.mergexcybe-dev"   # keeps logs out of /opt
+
+export MERGEXCYBE_HOME="$PWD/.mergexcybe-dev"
+
 mergexcybe --help
 ```
 
-## Repo layout
+## Roadmap
 
-```
-install.sh                 system installer
-mergexcybe/
-  cli.py                    Click CLI entry point
-  core/                     distro detection, manifest loader, installer, runner, logger,
-                            helpers.py (git clone-or-update, isolated pip, apt repositories;
-                            stdlib only), library.py (GRC / Resources loader)
-  tui/                      Textual dashboard
-    launcher.py               opens a tool in a new terminal window
-    app.py                    main app: dashboard, registry, navigation, key bindings
-    screens.py                tool details, run dialog, confirmations, live console, payload browser
-    library_screens.py        GRC and Resources browsers (category -> entry -> details)
-    links.py                  opens an http(s) link in the desktop browser (xdg-open)
-    execution.py              job manager: runs the core backend without blocking the UI
-    widgets.py                dashboard stat cards
-    banner.py                 the sidebar banner as block-art data (GENERATED by scripts/render_banner.py)
-    theme.tcss                styling
-  domains/                  pentest.json / forensics.json / reversing.json manifests
-  library/                  grc.json / resources.json - the GRC and Resources catalogues
-  workflows/                manual testing workflows, one per domain
-assets/                    mergexcybe-banner.jpg - the source image for the sidebar banner
-scripts/                   render_banner.py - regenerates tui/banner.py (development only)
-tests/                     backend and end-to-end TUI tests
-```
+Planned development includes:
 
-## Next up
-- `mergexcybe payload` subcommand (search/list against the synced repo)
-- `mergexcybe encode` subcommand (Base64/URL/Hex/ROT13/Caesar/XOR)
-- Docker Compose vulnerable lab (Chapter 5, Layer 5 of the report)
-- `mergexcybe report generate` (SQLite -> HTML/PDF)
+- `mergexcybe payload` – Payload library search and management.
+- `mergexcybe encode` – Encoding and transformation utilities.
+- Docker Compose-based vulnerable lab environments.
+- `mergexcybe report generate` – Report generation in HTML and PDF formats.
+- Expanded tool coverage.
+- Additional automation and integration capabilities.
 
-See Chapter 8 (Future Scope) of the project report for the longer-term
-roadmap: multi-user sandboxing, encrypted cloud sync, a plugin system,
-ARM64 support, and the PyQt5 dashboard.
+Long-term ideas include multi-user sandboxing, encrypted cloud synchronisation, a plugin system and ARM64 support.
 
+## Contributing
 
-## Ubuntu 24.04 / PEP 668 Python isolation
+Contributions, suggestions, bug reports and feature requests are welcome.
 
-The installer creates `/opt/mergexcybe/venv`, installs the application there, and registers
-`/usr/local/bin/mergexcybe`. Python-based security tools are **not** installed into that
-environment: each gets its own virtualenv under `/opt/mergexcybe/pytools/` (see "Re-running
-installs" above). Nothing is installed into Ubuntu's externally managed system Python and
-`--break-system-packages` is never used. Run the installer with `sudo ./install.sh`.
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Test your changes.
+5. Submit a pull request.
+
+Please ensure that contributions follow responsible security research practices.
+
+## Security
+
+If you discover a security vulnerability in MergeXcybe, please report it responsibly through the repository's security reporting process rather than publicly disclosing an exploitable issue.
+
+## Disclaimer
+
+MergeXcybe is developed for educational purposes, authorised security testing, digital forensics and legitimate security research.
+
+Users are responsible for ensuring that their activities comply with applicable laws and that they have proper authorisation before testing systems or networks.
+
+## Author
+
+**Mohammed Sami**
+
+Cybersecurity Researcher | Offensive Security & AI Agent Security
+
+- GitHub: [mohammedsamisami](https://github.com/mohammedsamisami)
+- Project: [MergeXcybe](https://github.com/mohammedsamisami/MergeXcybe)
+
+## Acknowledgements
+
+MergeXcybe builds upon the work of the open-source cybersecurity community and the developers who maintain the tools and resources integrated into the project.
+
+---
+
+<p align="center">
+  <strong>MergeXcybe</strong>
+  <br>
+  Unified Tools. Multiple Domains. One Linux Environment.
+</p>
