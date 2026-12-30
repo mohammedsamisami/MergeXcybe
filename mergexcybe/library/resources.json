@@ -1,0 +1,158 @@
+{
+  "resources": [
+    {
+      "category": "Free book",
+      "name": "Security Engineering (Ross Anderson)",
+      "url": "https://www.cl.cam.ac.uk/~rja14/book.html",
+      "type": "1 book",
+      "notes": "First edition free; third edition chapters free, with a single PDF of all chapters."
+    },
+    {
+      "category": "Free book",
+      "name": "Reverse Engineering for Beginners",
+      "url": "https://github.com/DennisYurichev/RE-for-beginners",
+      "type": "1 book",
+      "notes": "PDF linked from beginners.re."
+    },
+    {
+      "category": "Free book",
+      "name": "Crypto 101",
+      "url": "https://github.com/crypto101/book",
+      "type": "1 book",
+      "notes": "Free PDF at crypto101.io."
+    },
+    {
+      "category": "Free book",
+      "name": "Practical Cryptography for Developers",
+      "url": "https://github.com/nakov/practical-cryptography-for-developers-book",
+      "type": "1 book",
+      "notes": "Also readable online."
+    },
+    {
+      "category": "Free book",
+      "name": "A Graduate Course in Applied Cryptography",
+      "url": "http://toc.cryptobook.us",
+      "type": "1 book",
+      "notes": "Free PDF. Advanced level."
+    },
+    {
+      "category": "Free book",
+      "name": "Packt Free Learning",
+      "url": "https://www.packtpub.com/free-learning",
+      "type": "Website",
+      "notes": "One free tech/security ebook every day."
+    },
+    {
+      "category": "Free book",
+      "name": "NIST SP 800 series",
+      "url": "https://csrc.nist.gov/publications/sp800",
+      "type": "Website",
+      "notes": "Hundreds of free official security PDFs."
+    },
+    {
+      "category": "OWASP",
+      "name": "Web Security Testing Guide",
+      "url": "https://github.com/OWASP/wstg",
+      "type": "1 big guide",
+      "notes": "Standard web pentest methodology."
+    },
+    {
+      "category": "OWASP",
+      "name": "Cheat Sheet Series",
+      "url": "https://github.com/OWASP/CheatSheetSeries",
+      "type": "Hundreds of short guides",
+      "notes": "Short, practical security cheat sheets."
+    },
+    {
+      "category": "OWASP",
+      "name": "ASVS",
+      "url": "https://github.com/OWASP/ASVS",
+      "type": "1 standard document",
+      "notes": "Application Security Verification Standard."
+    },
+    {
+      "category": "OWASP",
+      "name": "Mobile Security Testing Guide",
+      "url": "https://github.com/OWASP/mastg",
+      "type": "1 big guide",
+      "notes": "Android and iOS security testing."
+    },
+    {
+      "category": "OWASP",
+      "name": "Top 10 for LLM Apps",
+      "url": "https://github.com/OWASP/www-project-top-10-for-large-language-model-applications",
+      "type": "Project repo",
+      "notes": "AI / LLM application security."
+    },
+    {
+      "category": "Knowledge repo",
+      "name": "HackTricks",
+      "url": "https://github.com/HackTricks-wiki/hacktricks",
+      "type": "Wiki, hundreds of pages",
+      "notes": "Giant pentest wiki."
+    },
+    {
+      "category": "Knowledge repo",
+      "name": "PayloadsAllTheThings",
+      "url": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+      "type": "Many topics",
+      "notes": "Payloads and techniques per vulnerability."
+    },
+    {
+      "category": "Knowledge repo",
+      "name": "Trail of Bits CTF Field Guide",
+      "url": "https://github.com/trailofbits/ctf",
+      "type": "Guide",
+      "notes": "CTF learning guide."
+    },
+    {
+      "category": "Knowledge repo",
+      "name": "Hacker Highschool",
+      "url": "https://www.hackerhighschool.org",
+      "type": "Website",
+      "notes": "Free lesson PDFs."
+    },
+    {
+      "category": "Knowledge repo",
+      "name": "OpenSecurityTraining",
+      "url": "https://opensecuritytraining.info",
+      "type": "Website",
+      "notes": "Free courses and slides."
+    },
+    {
+      "category": "Curated list",
+      "name": "Awesome Hacking",
+      "url": "https://github.com/Hack-with-Github/Awesome-Hacking",
+      "type": "List of lists",
+      "notes": "Points to books and resources."
+    },
+    {
+      "category": "Curated list",
+      "name": "Awesome Security",
+      "url": "https://github.com/sbilly/awesome-security",
+      "type": "List",
+      "notes": "Points to books and resources."
+    },
+    {
+      "category": "Curated list",
+      "name": "Awesome Pentest",
+      "url": "https://github.com/enaqx/awesome-pentest",
+      "type": "List",
+      "notes": "Points to books and resources."
+    },
+    {
+      "category": "Curated list",
+      "name": "Awesome Malware Analysis",
+      "url": "https://github.com/rshipp/awesome-malware-analysis",
+      "type": "List",
+      "notes": "Points to books and resources."
+    },
+    {
+      "category": "Curated list",
+      "name": "Awesome LLM Security",
+      "url": "https://github.com/corca-ai/awesome-llm-security",
+      "type": "List",
+      "notes": "AI/LLM security resources."
+    }
+  ]
+}

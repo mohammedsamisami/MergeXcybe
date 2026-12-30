@@ -1,0 +1,164 @@
+{
+  "frameworks": [
+    {
+      "category": "AI governance and risk",
+      "name": "NIST AI RMF 1.0",
+      "page": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "pdf": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "category": "AI governance and risk",
+      "name": "NIST AI 600-1 (Generative AI Profile)",
+      "page": "https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence",
+      "pdf": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "category": "AI governance and risk",
+      "name": "NIST AI 100-2 E2025 (Adversarial ML attacks)",
+      "page": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+      "pdf": "https://nvlpubs.nist.gov/nistpubs/ai/nist.ai.100-2e2025.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "category": "AI governance and risk",
+      "name": "MITRE ATLAS (AI attack matrix)",
+      "page": "https://atlas.mitre.org",
+      "pdf": "https://atlas.mitre.org/pdf-files/MITRE_ATLAS_Fact_Sheet.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": "PDF is the fact sheet. Data file (YAML): https://atlas.mitre.org/atlas-data/dist/v6/ATLAS-2026.07.yaml"
+    },
+    {
+      "category": "AI governance and risk",
+      "name": "ISO/IEC 42001 (AI management system)",
+      "page": "https://www.iso.org/standard/81230.html",
+      "pdf": null,
+      "pdf_note": "Paid only",
+      "access": "Paid",
+      "verified": false,
+      "notes": "No free official PDF."
+    },
+    {
+      "category": "AI governance and risk",
+      "name": "EU AI Act",
+      "page": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "pdf": null,
+      "pdf_note": "Official text on the same page",
+      "access": "Free",
+      "verified": false,
+      "notes": ""
+    },
+    {
+      "category": "Cybersecurity and risk management",
+      "name": "NIST CSF 2.0",
+      "page": "https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final",
+      "pdf": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "category": "Cybersecurity and risk management",
+      "name": "NIST SP 800-53 Rev 5 (controls catalog)",
+      "page": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "pdf": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "category": "Cybersecurity and risk management",
+      "name": "NIST SP 800-37 Rev 2 (Risk Management Framework)",
+      "page": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+      "pdf": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-37r2.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "category": "Cybersecurity and risk management",
+      "name": "NIST SP 800-30 Rev 1 (risk assessment)",
+      "page": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+      "pdf": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-30r1.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "category": "Cybersecurity and risk management",
+      "name": "ISO/IEC 27001:2022",
+      "page": "https://www.iso.org/standard/27001",
+      "pdf": null,
+      "pdf_note": "Paid only",
+      "access": "Paid",
+      "verified": true,
+      "notes": "No free official PDF."
+    },
+    {
+      "category": "Cybersecurity and risk management",
+      "name": "ISO/IEC 27002:2022 (controls)",
+      "page": "https://www.iso.org/standard/75652.html",
+      "pdf": null,
+      "pdf_note": "Paid only",
+      "access": "Paid",
+      "verified": false,
+      "notes": "No free official PDF."
+    },
+    {
+      "category": "Cybersecurity and risk management",
+      "name": "ISO 31000 (risk management)",
+      "page": "https://www.iso.org/standard/65694.html",
+      "pdf": null,
+      "pdf_note": "Paid only",
+      "access": "Paid",
+      "verified": false,
+      "notes": "No free official PDF."
+    },
+    {
+      "category": "Cybersecurity and risk management",
+      "name": "CIS Controls v8.1",
+      "page": "https://www.cisecurity.org/controls/v8-1",
+      "pdf": null,
+      "pdf_note": "Download from the official page",
+      "access": "Free",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "category": "Privacy",
+      "name": "NIST Privacy Framework 1.0",
+      "page": "https://www.nist.gov/privacy-framework/privacy-framework",
+      "pdf": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.01162020.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": ""
+    },
+    {
+      "category": "Privacy",
+      "name": "India DPDP Act 2023 (and DPDP Rules 2025)",
+      "page": "https://digitalindia.gov.in/dpdp",
+      "pdf": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf",
+      "pdf_note": "",
+      "access": "Free",
+      "verified": true,
+      "notes": "PDF is the Act. Rules are on the official page."
+    }
+  ]
+}

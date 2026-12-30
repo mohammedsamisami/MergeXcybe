@@ -1,0 +1,795 @@
+{
+  "domain": "reversing",
+  "tools": [
+    {
+      "name": "radare2",
+      "category": "binary-analysis",
+      "description": "Command-line reverse engineering and binary analysis framework.",
+      "check_cmd": "r2",
+      "help_args": [
+        "-h"
+      ],
+      "install": {
+        "apt": "radare2",
+        "dnf": "radare2",
+        "pacman": "radare2"
+      },
+      "run_template": "r2 -A <binary>"
+    },
+    {
+      "name": "ghidra",
+      "category": "disassembly",
+      "description": "NSA's interactive reverse engineering suite (Java-based, GUI + headless).",
+      "check_cmd": "ghidraRun",
+      "help_args": null,
+      "install": {
+        "cmd": "echo 'Download Ghidra from https://ghidra-sre.org/ and extract to /opt/mergexcybe/tools/ghidra'"
+      },
+      "safety_notes": "No official apt/dnf package - installed manually per upstream instructions."
+    },
+    {
+      "name": "gdb",
+      "category": "debugging",
+      "description": "GNU Debugger, extended with the Pwndbg plugin for exploit-development workflows.",
+      "check_cmd": "gdb",
+      "install": {
+        "apt": "gdb",
+        "dnf": "gdb",
+        "pacman": "gdb"
+      }
+    },
+    {
+      "name": "pwndbg",
+      "category": "debugging",
+      "description": "GDB plugin adding pretty-printing and exploit-dev helpers.",
+      "check_cmd": "pwndbg",
+      "help_args": null,
+      "install": {
+        "git": "https://github.com/pwndbg/pwndbg.git"
+      },
+      "safety_notes": "After cloning, run ./setup.sh inside the cloned directory to register with gdb."
+    },
+    {
+      "name": "objdump",
+      "category": "static-analysis",
+      "description": "Part of GNU binutils; disassembles object files and binaries.",
+      "check_cmd": "objdump",
+      "install": {
+        "apt": "binutils",
+        "dnf": "binutils",
+        "pacman": "binutils"
+      }
+    },
+    {
+      "name": "strace",
+      "category": "dynamic-analysis",
+      "description": "Traces system calls and signals of a running process.",
+      "check_cmd": "strace",
+      "install": {
+        "apt": "strace",
+        "dnf": "strace",
+        "pacman": "strace"
+      }
+    },
+    {
+      "name": "cutter",
+      "category": "disassembly",
+      "description": "Qt-based GUI front-end for radare2/rizin.",
+      "check_cmd": "cutter",
+      "help_args": null,
+      "install": {
+        "cmd": "echo 'Download the Cutter AppImage from https://cutter.re/ and place it in /opt/mergexcybe/tools/'"
+      },
+      "safety_notes": "No Ubuntu package - distributed as an AppImage; installed manually per upstream instructions."
+    },
+    {
+      "name": "rizin",
+      "category": "binary-analysis",
+      "description": "radare2 fork focused on usability and stability.",
+      "check_cmd": "rz",
+      "install": {
+        "git": "https://github.com/rizinorg/rizin.git"
+      },
+      "run_template": "rz -A <binary>",
+      "safety_notes": "No Ubuntu package: build from the clone with Meson/Ninja (`meson setup build && ninja -C build && ninja -C build install`)."
+    },
+    {
+      "name": "angr",
+      "category": "binary-analysis",
+      "description": "Binary analysis platform built around symbolic execution.",
+      "check_cmd": "angr",
+      "install": {
+        "pip": "angr"
+      },
+      "run_template": "python3 -c \"import angr; p = angr.Project('<binary>')\"",
+      "safety_notes": "A Python library rather than a standalone CLI - used from scripts/a REPL, not run directly. No binary named `angr` actually exists on PATH; this intentionally always shows MISSING rather than using `check_cmd: python3` (which would falsely show INSTALLED regardless of whether `pip install angr` ever ran)."
+    },
+    {
+      "name": "frida",
+      "category": "dynamic-analysis",
+      "description": "Dynamic instrumentation toolkit for hooking native and managed code.",
+      "check_cmd": "frida",
+      "install": {
+        "pip": "frida-tools"
+      },
+      "run_template": "frida -U -f <app-id> -l <script.js>",
+      "safety_notes": "Installing the `frida-tools` package (not bare `frida`) is what provides the CLI."
+    },
+    {
+      "name": "gef",
+      "category": "debugging",
+      "description": "GDB Enhanced Features - pretty-printing and exploit-dev helpers for gdb.",
+      "check_cmd": "gdb",
+      "help_args": null,
+      "install": {
+        "cmd": "bash -c \"$(curl -fsSL https://gef.blah.cat/sh)\""
+      },
+      "safety_notes": "A gdb plugin, not a standalone binary - the official installer patches ~/.gdbinit; `check_cmd` here can only confirm gdb itself is present, not GEF specifically."
+    },
+    {
+      "name": "peda",
+      "category": "debugging",
+      "description": "Python Exploit Dev Assistance for GDB.",
+      "check_cmd": "gdb",
+      "help_args": null,
+      "install": {
+        "git": "https://github.com/longld/peda.git"
+      },
+      "safety_notes": "A gdb plugin: after cloning to /opt/mergexcybe/tools/peda, add `source /opt/mergexcybe/tools/peda/peda.py` to ~/.gdbinit. `check_cmd` here can only confirm gdb itself is present, not PEDA specifically."
+    },
+    {
+      "name": "ropgadget",
+      "category": "binary-analysis",
+      "description": "ROP-chain gadget finder for exploit development.",
+      "check_cmd": "ROPgadget",
+      "install": {
+        "pip": "ROPgadget"
+      },
+      "run_template": "ROPgadget --binary <binary>"
+    },
+    {
+      "name": "capstone",
+      "category": "static-analysis",
+      "description": "Lightweight multi-architecture disassembly framework (CLI: cstool).",
+      "check_cmd": "cstool",
+      "install": {
+        "apt": "capstone-tool"
+      },
+      "run_template": "cstool x32 \"55488b05b8130000\""
+    },
+    {
+      "name": "unicorn-engine",
+      "category": "dynamic-analysis",
+      "description": "Lightweight multi-platform CPU emulator framework (library, Python bindings).",
+      "check_cmd": "unicorn",
+      "install": {
+        "pip": "unicorn"
+      },
+      "run_template": "python3 -c \"import unicorn\"",
+      "safety_notes": "Ubuntu's `unicorn` apt package is an unrelated Ruby web server (Rack/unicorn) - deliberately avoided here, installing the real emulator via pip instead. It's a library with no CLI binary of its own, so this intentionally always shows MISSING rather than using `check_cmd: python3` (which would falsely show INSTALLED regardless of whether `pip install unicorn` ever ran)."
+    },
+    {
+      "name": "checksec.sh",
+      "category": "static-analysis",
+      "description": "Checks security-hardening properties (RELRO, canary, NX, PIE, ...) of a binary.",
+      "check_cmd": "checksec",
+      "install": {
+        "apt": "checksec"
+      },
+      "run_template": "checksec --file=<binary>"
+    },
+    {
+      "name": "pwntools",
+      "category": "binary-analysis",
+      "description": "CTF and exploit-development library, with its own `pwn` CLI front-end.",
+      "check_cmd": "pwn",
+      "install": {
+        "apt": "python3-pwntools",
+        "pip": "pwntools"
+      },
+      "run_template": "pwn checksec <binary>"
+    },
+    {
+      "name": "detect-it-easy",
+      "category": "static-analysis",
+      "description": "Program for determining a file's type, packer and compiler.",
+      "check_cmd": "diec",
+      "help_args": null,
+      "install": {
+        "cmd": "echo 'Download Detect It Easy from https://github.com/horsicq/Detect-It-Easy/releases and place it in /opt/mergexcybe/tools/'"
+      },
+      "safety_notes": "No Ubuntu package - distributed as an AppImage/zip on GitHub releases; installed manually."
+    },
+    {
+      "name": "imhex",
+      "category": "static-analysis",
+      "description": "Hex editor built for reverse engineers.",
+      "check_cmd": "imhex",
+      "help_args": null,
+      "install": {
+        "cmd": "echo 'Download ImHex from https://github.com/WerWolv/ImHex/releases and place it in /opt/mergexcybe/tools/'"
+      },
+      "safety_notes": "No Ubuntu package - distributed as a .deb/AppImage on GitHub releases; installed manually."
+    },
+    {
+      "name": "yara",
+      "category": "static-analysis",
+      "description": "Pattern-matching swiss-army-knife for malware research.",
+      "check_cmd": "yara",
+      "install": {
+        "apt": "yara",
+        "dnf": "yara",
+        "pacman": "yara"
+      },
+      "run_template": "yara <rules.yar> <file>"
+    },
+    {
+      "name": "bless",
+      "category": "binary-analysis",
+      "description": "Hex editors",
+      "check_cmd": "bless",
+      "install": {
+        "apt": "bless"
+      }
+    },
+    {
+      "name": "dex2jar",
+      "category": "binary-analysis",
+      "description": "Android APK decompilation and analysis",
+      "check_cmd": "dex2jar",
+      "install": {
+        "apt": "dex2jar"
+      }
+    },
+    {
+      "name": "hexedit",
+      "category": "binary-analysis",
+      "description": "Hex editors",
+      "check_cmd": "hexedit",
+      "install": {
+        "apt": "hexedit"
+      }
+    },
+    {
+      "name": "keystone-engine",
+      "category": "binary-analysis",
+      "description": "Multi-architecture assembler framework used in binary analysis and tooling.",
+      "check_cmd": "keystone-engine",
+      "install": {
+        "git": "https://github.com/keystone-engine/keystone.git"
+      },
+      "safety_notes": "No verified package - apt has a same-named but unrelated package (apt 'keystone' is OpenStack's identity service, unrelated), deliberately avoided. Cloned from source; follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "lief",
+      "category": "binary-analysis",
+      "description": "Library for parsing, modifying and instrumenting ELF, PE and Mach-O binaries.",
+      "check_cmd": "lief",
+      "install": {
+        "pip": "lief"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "ltrace",
+      "category": "binary-analysis",
+      "description": "Core binary inspection utilities",
+      "check_cmd": "ltrace",
+      "install": {
+        "apt": "ltrace"
+      }
+    },
+    {
+      "name": "miasm",
+      "category": "binary-analysis",
+      "description": "Reverse-engineering framework for disassembly, emulation and symbolic execution.",
+      "check_cmd": "miasm",
+      "install": {
+        "pip": "miasm"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "okteta",
+      "category": "binary-analysis",
+      "description": "Hex editors",
+      "check_cmd": "okteta",
+      "install": {
+        "apt": "okteta"
+      }
+    },
+    {
+      "name": "pefile",
+      "category": "binary-analysis",
+      "description": "Python module for parsing and inspecting Windows PE files.",
+      "check_cmd": "pefile",
+      "install": {
+        "pip": "pefile"
+      }
+    },
+    {
+      "name": "qbdi",
+      "category": "binary-analysis",
+      "description": "Dynamic binary instrumentation framework",
+      "check_cmd": "qbdi",
+      "install": {
+        "git": "https://github.com/QBDI/QBDI.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "readelf",
+      "category": "binary-analysis",
+      "description": "Core binary inspection utilities",
+      "check_cmd": "readelf",
+      "install": {
+        "apt": "binutils"
+      }
+    },
+    {
+      "name": "retdec",
+      "category": "binary-analysis",
+      "description": "Retargetable machine-code decompiler for analysing compiled programs.",
+      "check_cmd": "retdec",
+      "install": {
+        "git": "https://github.com/avast/retdec.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "ropper",
+      "category": "binary-analysis",
+      "description": "Searches binaries for ROP/JOP gadgets and analyses executable formats.",
+      "check_cmd": "ropper",
+      "install": {
+        "pip": "ropper"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "strings",
+      "category": "binary-analysis",
+      "description": "Core binary inspection utilities",
+      "check_cmd": "strings",
+      "install": {
+        "apt": "binutils"
+      }
+    },
+    {
+      "name": "triton",
+      "category": "binary-analysis",
+      "description": "Dynamic binary analysis framework with taint analysis and symbolic execution.",
+      "check_cmd": "triton",
+      "install": {
+        "git": "https://github.com/JonathanSalwan/Triton.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "upx",
+      "category": "binary-analysis",
+      "description": "Executable packer/unpacker",
+      "check_cmd": "upx",
+      "install": {
+        "apt": "upx-ucl"
+      }
+    },
+    {
+      "name": "medusa-disassembler",
+      "category": "binary-analysis",
+      "description": "Open-source, cross-platform interactive disassembler framework.",
+      "check_cmd": "medusa-disassembler",
+      "install": {
+        "git": "https://github.com/wisk/medusa.git"
+      },
+      "safety_notes": "No verified package - apt has a same-named but unrelated package (apt 'medusa' is the password brute-forcer already in this manifest under a different tool - do not reuse), deliberately avoided. Cloned from source; follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "dnspy",
+      "category": "binary-analysis",
+      "description": ".NET debugger and assembly editor/decompiler.",
+      "check_cmd": "dnspy",
+      "install": {
+        "git": "https://github.com/dnSpy/dnSpy.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "ilspy",
+      "category": "binary-analysis",
+      "description": "Open-source .NET assembly browser and decompiler.",
+      "check_cmd": "ilspy",
+      "install": {
+        "git": "https://github.com/icsharpcode/ILSpy.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "binary-refinery",
+      "category": "binary-analysis",
+      "description": "Toolkit of composable units for decoding and transforming binary data during analysis.",
+      "check_cmd": "emit",
+      "install": {
+        "pip": "binary-refinery"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "bytecode-viewer",
+      "category": "binary-analysis",
+      "description": "Java decompiler, editor and debugger supporting multiple decompiler backends.",
+      "check_cmd": "bytecode-viewer",
+      "install": {
+        "git": "https://github.com/Konloch/bytecode-viewer.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "cfr",
+      "category": "binary-analysis",
+      "description": "Java class file decompiler.",
+      "check_cmd": "cfr",
+      "install": {
+        "git": "https://github.com/leibnitz27/cfr.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "procyon",
+      "category": "binary-analysis",
+      "description": "Suite of Java metaprogramming tools including a Java decompiler.",
+      "check_cmd": "procyon",
+      "install": {
+        "git": "https://github.com/mstrobel/procyon.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "fernflower",
+      "category": "binary-analysis",
+      "description": "Analytical Java decompiler originally developed by JetBrains.",
+      "check_cmd": "fernflower",
+      "install": {
+        "git": "https://github.com/fesh0r/fernflower.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "distorm3",
+      "category": "binary-analysis",
+      "description": "Powerful disassembler library for x86/AMD64 binaries.",
+      "check_cmd": "distorm3",
+      "install": {
+        "pip": "distorm3"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "zydis",
+      "category": "binary-analysis",
+      "description": "Fast, lightweight x86/x86-64 disassembler and code-generation library.",
+      "check_cmd": "zydis",
+      "install": {
+        "git": "https://github.com/zyantific/zydis.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "bingrep",
+      "category": "binary-analysis",
+      "description": "Greps through binaries across formats, highlighting interesting header information.",
+      "check_cmd": "bingrep",
+      "install": {
+        "git": "https://github.com/m4b/bingrep.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "patchelf",
+      "category": "binary-analysis",
+      "description": "Utility for modifying ELF executables and shared libraries, useful in binary analysis.",
+      "check_cmd": "patchelf",
+      "install": {
+        "apt": "patchelf"
+      }
+    },
+    {
+      "name": "capa",
+      "category": "malware-analysis",
+      "description": "Identifies capabilities in executable files, shellcode and sandbox reports.",
+      "check_cmd": "capa",
+      "install": {
+        "pip": "flare-capa"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "cape-sandbox",
+      "category": "malware-analysis",
+      "description": "Automated malware sandbox with configuration and payload extraction.",
+      "check_cmd": "cape-sandbox",
+      "install": {
+        "git": "https://github.com/kevoreilly/CAPEv2.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "cuckoo-sandbox",
+      "category": "malware-analysis",
+      "description": "Automated malware analysis sandbox for observing behaviour in isolation.",
+      "check_cmd": "cuckoo-sandbox",
+      "install": {
+        "git": "https://github.com/cuckoosandbox/cuckoo.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "drakvuf",
+      "category": "malware-analysis",
+      "description": "Virtual-machine introspection framework for stealthy malware analysis.",
+      "check_cmd": "drakvuf",
+      "install": {
+        "git": "https://github.com/tklengyel/drakvuf.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "fakenet-ng",
+      "category": "malware-analysis",
+      "description": "Simulates network services to observe malware network activity safely.",
+      "check_cmd": "fakenet-ng",
+      "install": {
+        "git": "https://github.com/mandiant/flare-fakenet-ng.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "fame",
+      "category": "malware-analysis",
+      "description": "Modular framework for automated malware analysis and intelligence extraction.",
+      "check_cmd": "fame",
+      "install": {
+        "git": "https://github.com/certsocietegenerale/fame.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "floss",
+      "category": "malware-analysis",
+      "description": "Extracts obfuscated strings from malware and suspicious binaries.",
+      "check_cmd": "floss",
+      "install": {
+        "pip": "flare-floss"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "hollowshunter",
+      "category": "malware-analysis",
+      "description": "Detects process hollowing and other in-memory code-injection techniques.",
+      "check_cmd": "hollowshunter",
+      "install": {
+        "git": "https://github.com/hasherezade/hollows_hunter.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "inetsim",
+      "category": "malware-analysis",
+      "description": "Simulates common internet services for isolated malware-analysis networks.",
+      "check_cmd": "inetsim",
+      "install": {
+        "apt": "inetsim"
+      }
+    },
+    {
+      "name": "moneta",
+      "category": "malware-analysis",
+      "description": "Windows memory scanner for detecting malware and suspicious process artefacts.",
+      "check_cmd": "moneta",
+      "install": {
+        "git": "https://github.com/forrest-orr/moneta.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "oletools",
+      "category": "malware-analysis",
+      "description": "Analyses Microsoft Office documents for macros and suspicious embedded content.",
+      "check_cmd": "olevba",
+      "install": {
+        "pip": "oletools"
+      }
+    },
+    {
+      "name": "pafish",
+      "category": "malware-analysis",
+      "description": "Checks whether an analysis environment exposes common VM and sandbox indicators.",
+      "check_cmd": "pafish",
+      "install": {
+        "git": "https://github.com/a0rtega/pafish.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "pe-sieve",
+      "category": "malware-analysis",
+      "description": "Scans Windows processes for in-memory implants and suspicious modifications.",
+      "check_cmd": "pe-sieve",
+      "install": {
+        "git": "https://github.com/hasherezade/pe-sieve.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "qiling",
+      "category": "malware-analysis",
+      "description": "Cross-platform binary emulation framework for malware and exploit research.",
+      "check_cmd": "qltool",
+      "install": {
+        "pip": "qiling"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "speakeasy",
+      "category": "malware-analysis",
+      "description": "Windows malware emulation framework for analysing API and shellcode behaviour.",
+      "check_cmd": "speakeasy",
+      "install": {
+        "pip": "speakeasy-emulator"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "unblob",
+      "category": "malware-analysis",
+      "description": "Extracts and analyses complex firmware and binary file formats.",
+      "check_cmd": "unblob",
+      "install": {
+        "git": "https://github.com/onekey-sec/unblob.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "viper",
+      "category": "malware-analysis",
+      "description": "Malware research framework for organising and analysing suspicious files.",
+      "check_cmd": "viper",
+      "install": {
+        "pip": "viper-framework"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "yara-x",
+      "category": "malware-analysis",
+      "description": "Next-generation YARA-compatible pattern-matching engine.",
+      "check_cmd": "yr",
+      "install": {
+        "pip": "yara-x"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "detux",
+      "category": "malware-analysis",
+      "description": "Sandbox for analysing the behaviour of Linux malware across architectures.",
+      "check_cmd": "detux",
+      "install": {
+        "git": "https://github.com/detuxsandbox/detux.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "limon",
+      "category": "malware-analysis",
+      "description": "Sandbox for analysing Linux malware behaviour.",
+      "check_cmd": "limon",
+      "install": {
+        "git": "https://github.com/monnappa22/Limon.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "noriben",
+      "category": "malware-analysis",
+      "description": "Lightweight malware analysis tool built on Sysinternals Procmon.",
+      "check_cmd": "noriben",
+      "install": {
+        "git": "https://github.com/Rurik/Noriben.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "remnux",
+      "category": "malware-analysis",
+      "description": "Command-line installer for the REMnux Linux toolkit used in malware analysis.",
+      "check_cmd": "remnux",
+      "install": {
+        "git": "https://github.com/REMnux/remnux-cli.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "manalyze",
+      "category": "malware-analysis",
+      "description": "Static analysis tool for inspecting PE executables for malicious indicators.",
+      "check_cmd": "manalyze",
+      "install": {
+        "git": "https://github.com/JusticeRage/Manalyze.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "pyrebox",
+      "category": "malware-analysis",
+      "description": "Python-scriptable, QEMU-based sandbox for reverse engineering and malware analysis.",
+      "check_cmd": "pyrebox",
+      "install": {
+        "git": "https://github.com/Cisco-Talos/pyrebox.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "emba",
+      "category": "firmware-analysis",
+      "description": "Firmware security analyser for extraction, static/dynamic analysis and SBOM reporting.",
+      "check_cmd": "emba",
+      "install": {
+        "git": "https://github.com/e-m-b-a/emba.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "fact-core",
+      "category": "firmware-analysis",
+      "description": "Firmware Analysis and Comparison Tool for extracting and analysing firmware.",
+      "check_cmd": "fact-core",
+      "install": {
+        "git": "https://github.com/fkie-cad/FACT_core.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "firmae",
+      "category": "firmware-analysis",
+      "description": "Framework for emulating embedded firmware during security analysis.",
+      "check_cmd": "firmae",
+      "install": {
+        "git": "https://github.com/pr0v3rbs/FirmAE.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "firmwalker",
+      "category": "firmware-analysis",
+      "description": "Searches extracted firmware filesystems for credentials and risky artefacts.",
+      "check_cmd": "firmwalker",
+      "install": {
+        "git": "https://github.com/scriptingxss/firmwalker.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "firmware-analysis-toolkit",
+      "category": "firmware-analysis",
+      "description": "Toolkit that streamlines emulation and analysis of embedded firmware.",
+      "check_cmd": "firmware-analysis-toolkit",
+      "install": {
+        "git": "https://github.com/attify/firmware-analysis-toolkit.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "iotgoat",
+      "category": "firmware-analysis",
+      "description": "Deliberately vulnerable IoT firmware used to teach and test embedded security skills.",
+      "check_cmd": "iotgoat",
+      "install": {
+        "git": "https://github.com/scriptingxss/IoTGoat.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    }
+  ]
+}

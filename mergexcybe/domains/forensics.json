@@ -1,0 +1,1069 @@
+{
+  "domain": "forensics",
+  "tools": [
+    {
+      "name": "volatility3",
+      "category": "memory-forensics",
+      "description": "Memory forensics framework for analysing RAM captures.",
+      "check_cmd": "vol",
+      "install": {
+        "pip": "volatility3"
+      },
+      "run_template": "vol -f <memory.dmp> windows.pslist"
+    },
+    {
+      "name": "autopsy",
+      "category": "disk-forensics",
+      "description": "Digital forensics platform (GUI front-end for The Sleuth Kit).",
+      "check_cmd": "autopsy",
+      "help_args": null,
+      "install": {
+        "apt": "autopsy"
+      }
+    },
+    {
+      "name": "sleuthkit",
+      "category": "disk-forensics",
+      "description": "Command-line file system and disk image analysis tools.",
+      "check_cmd": "fls",
+      "help_args": [
+        "-h"
+      ],
+      "install": {
+        "apt": "sleuthkit",
+        "dnf": "sleuthkit",
+        "pacman": "sleuthkit"
+      },
+      "run_template": "fls -r <image.dd>"
+    },
+    {
+      "name": "testdisk",
+      "category": "data-recovery",
+      "description": "Partition recovery and data-recovery utility (bundles PhotoRec).",
+      "check_cmd": "testdisk",
+      "install": {
+        "apt": "testdisk",
+        "dnf": "testdisk",
+        "pacman": "testdisk"
+      }
+    },
+    {
+      "name": "binwalk",
+      "category": "firmware-analysis",
+      "description": "Firmware and embedded file-system extraction/analysis.",
+      "check_cmd": "binwalk",
+      "install": {
+        "apt": "binwalk",
+        "pip": "binwalk"
+      }
+    },
+    {
+      "name": "guymager",
+      "category": "disk-imaging",
+      "description": "Forensic disk imaging tool with hashing support (MD5/SHA-256).",
+      "check_cmd": "guymager",
+      "help_args": null,
+      "install": {
+        "apt": "guymager"
+      }
+    },
+    {
+      "name": "plaso",
+      "category": "timeline-forensics",
+      "description": "Super-timeline creation engine (log2timeline).",
+      "check_cmd": "log2timeline.py",
+      "install": {
+        "apt": "plaso",
+        "pip": "plaso"
+      },
+      "run_template": "log2timeline.py <out.plaso> <evidence>"
+    },
+    {
+      "name": "timesketch",
+      "category": "timeline-forensics",
+      "description": "Collaborative forensic timeline analysis platform.",
+      "check_cmd": "timesketch",
+      "install": {
+        "pip": "timesketch"
+      },
+      "safety_notes": "Full deployment is Docker Compose based (web UI + datastore); the pip package alone provides the client libraries/CLI, not the server."
+    },
+    {
+      "name": "velociraptor",
+      "category": "incident-response",
+      "description": "Endpoint visibility and DFIR collection/hunting tool.",
+      "check_cmd": "velociraptor",
+      "install": {
+        "cmd": "curl -sL $(curl -s https://api.github.com/repos/Velocidex/velociraptor/releases/latest | grep browser_download_url | grep linux-amd64 | grep -v debug | cut -d: -f2,3 | tr -d '\", ') -o /usr/local/bin/velociraptor && chmod +x /usr/local/bin/velociraptor"
+      },
+      "run_template": "velociraptor gui"
+    },
+    {
+      "name": "grr",
+      "category": "incident-response",
+      "description": "Google Rapid Response - remote live-forensics client/server framework.",
+      "check_cmd": "grr_server",
+      "install": {
+        "pip": "grr-response-server"
+      },
+      "safety_notes": "Full client/server deployment, not a single-shot tool - see the project's own install docs for the client-builder and Fleetspeak setup."
+    },
+    {
+      "name": "chainsaw",
+      "category": "log-analysis",
+      "description": "Fast Windows event-log triage and threat hunting (SIGMA-aware).",
+      "check_cmd": "chainsaw",
+      "install": {
+        "cmd": "curl -sL $(curl -s https://api.github.com/repos/WithSecureLabs/chainsaw/releases/latest | grep browser_download_url | grep x86_64-unknown-linux-gnu | cut -d: -f2,3 | tr -d '\", ') -o /tmp/chainsaw.tar.gz && tar -xzf /tmp/chainsaw.tar.gz -C /usr/local/bin --strip-components=1"
+      },
+      "run_template": "chainsaw hunt <evtx-dir>"
+    },
+    {
+      "name": "hayabusa",
+      "category": "log-analysis",
+      "description": "Fast Windows event-log forensics and threat-hunting tool (Rust).",
+      "check_cmd": "hayabusa",
+      "install": {
+        "cmd": "cargo install hayabusa --root /usr/local"
+      },
+      "run_template": "hayabusa csv-timeline -d <evtx-dir> -o out.csv"
+    },
+    {
+      "name": "zircolite",
+      "category": "log-analysis",
+      "description": "Standalone SIGMA-based EVTX/JSON detection engine.",
+      "check_cmd": "zircolite.py",
+      "install": {
+        "git": "https://github.com/wagga40/zircolite.git"
+      },
+      "run_template": "python3 zircolite.py --evtx <evtx-dir>",
+      "safety_notes": "Run via `python3 /opt/mergexcybe/tools/zircolite/zircolite.py` after installing its requirements."
+    },
+    {
+      "name": "exiftool",
+      "category": "metadata-forensics",
+      "description": "Reads, writes and edits metadata in a huge range of file types.",
+      "check_cmd": "exiftool",
+      "install": {
+        "apt": "libimage-exiftool-perl"
+      },
+      "run_template": "exiftool <file>"
+    },
+    {
+      "name": "scalpel",
+      "category": "data-recovery",
+      "description": "Fast, filesystem-independent file-carving tool.",
+      "check_cmd": "scalpel",
+      "install": {
+        "apt": "scalpel"
+      },
+      "run_template": "scalpel -c /etc/scalpel/scalpel.conf -o <out-dir> <image.dd>"
+    },
+    {
+      "name": "bulk_extractor",
+      "category": "data-recovery",
+      "description": "Forensic feature-extraction tool (emails, URLs, credit-card numbers, ...).",
+      "check_cmd": "bulk_extractor",
+      "install": {
+        "git": "https://github.com/simsong/bulk_extractor.git"
+      },
+      "run_template": "bulk_extractor -o <out-dir> <image.dd>",
+      "safety_notes": "No Ubuntu package: build from source after cloning (see the repo's BUILDING.md)."
+    },
+    {
+      "name": "wireshark",
+      "category": "network-forensics",
+      "description": "Network protocol analyzer (GUI + tshark CLI).",
+      "check_cmd": "wireshark",
+      "install": {
+        "apt": "wireshark",
+        "dnf": "wireshark",
+        "pacman": "wireshark"
+      },
+      "run_template": "wireshark",
+      "safety_notes": "The apt postinst asks whether non-root users may capture packets; accept only if you understand the risk."
+    },
+    {
+      "name": "aleapp",
+      "category": "mobile-forensics",
+      "description": "Parses Android logs, events and application artefacts for mobile forensics.",
+      "check_cmd": "aleapp",
+      "install": {
+        "pip": "aleapp"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "appcompatcacheparser",
+      "category": "incident-response",
+      "description": "Parses Windows Application Compatibility Cache artefacts.",
+      "check_cmd": "appcompatcacheparser",
+      "install": {
+        "git": "https://github.com/EricZimmerman/AppCompatCacheParser.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "apt-hunter",
+      "category": "log-analysis",
+      "description": "Threat-hunting tool that analyses Windows event logs for suspicious activity.",
+      "check_cmd": "apt-hunter",
+      "install": {
+        "git": "https://github.com/ahmedkhlief/APT-Hunter.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "chkrootkit",
+      "category": "incident-response",
+      "description": "Rootkit detection",
+      "check_cmd": "chkrootkit",
+      "install": {
+        "apt": "chkrootkit"
+      }
+    },
+    {
+      "name": "clamav",
+      "category": "incident-response",
+      "description": "Open-source antivirus scanner",
+      "check_cmd": "clamav",
+      "install": {
+        "apt": "clamav"
+      }
+    },
+    {
+      "name": "cyberchef",
+      "category": "incident-response",
+      "description": "Web-based workbench for decoding, transforming and analysing data during investigations.",
+      "check_cmd": "cyberchef",
+      "install": {
+        "git": "https://github.com/gchq/CyberChef.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "cylr",
+      "category": "incident-response",
+      "description": "Live-response triage collection tool",
+      "check_cmd": "cylr",
+      "install": {
+        "git": "https://github.com/orlikoski/CyLR.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "dc3dd",
+      "category": "incident-response",
+      "description": "Forensic imaging and cloning",
+      "check_cmd": "dc3dd",
+      "install": {
+        "apt": "dc3dd"
+      }
+    },
+    {
+      "name": "dcfldd",
+      "category": "incident-response",
+      "description": "Forensic imaging and cloning",
+      "check_cmd": "dcfldd",
+      "install": {
+        "apt": "dcfldd"
+      }
+    },
+    {
+      "name": "ddrescue",
+      "category": "incident-response",
+      "description": "Forensic imaging and cloning",
+      "check_cmd": "ddrescue",
+      "install": {
+        "apt": "gddrescue"
+      }
+    },
+    {
+      "name": "dfir-orc",
+      "category": "incident-response",
+      "description": "Windows forensic collection framework for acquiring system artefacts.",
+      "check_cmd": "dfir-orc",
+      "install": {
+        "git": "https://github.com/DFIR-ORC/dfir-orc.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "evtxecmd-ez-tools",
+      "category": "log-analysis",
+      "description": "Windows event log parsing (Eric Zimmerman tools)",
+      "check_cmd": "evtxecmd-ez-tools",
+      "install": {
+        "git": "https://github.com/EricZimmerman/evtx.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "ewf-tools",
+      "category": "incident-response",
+      "description": "File hashing, EWF forensic image handling",
+      "check_cmd": "ewf-tools",
+      "install": {
+        "apt": "ewf-tools"
+      }
+    },
+    {
+      "name": "foremost",
+      "category": "incident-response",
+      "description": "File carving and data recovery",
+      "check_cmd": "foremost",
+      "install": {
+        "apt": "foremost"
+      }
+    },
+    {
+      "name": "hashdeep",
+      "category": "incident-response",
+      "description": "File hashing, EWF forensic image handling",
+      "check_cmd": "hashdeep",
+      "install": {
+        "apt": "hashdeep"
+      }
+    },
+    {
+      "name": "ileapp",
+      "category": "mobile-forensics",
+      "description": "Parses iOS logs, plists and application artefacts for mobile forensics.",
+      "check_cmd": "ileapp",
+      "install": {
+        "pip": "ileapp"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "magicrescue",
+      "category": "incident-response",
+      "description": "File carving and data recovery",
+      "check_cmd": "magicrescue",
+      "install": {
+        "apt": "magicrescue"
+      }
+    },
+    {
+      "name": "memprocfs",
+      "category": "memory-forensics",
+      "description": "Memory forensics framework that exposes physical or captured memory through a virtual filesystem.",
+      "check_cmd": "memprocfs",
+      "install": {
+        "git": "https://github.com/ufrisk/MemProcFS.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "mftecmd",
+      "category": "incident-response",
+      "description": "Parses NTFS Master File Table data for forensic timelines.",
+      "check_cmd": "mftecmd",
+      "install": {
+        "git": "https://github.com/EricZimmerman/MFTECmd.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "pecmd",
+      "category": "windows-artifact-forensics",
+      "description": "Parses Windows Prefetch files for execution artefacts.",
+      "check_cmd": "pecmd",
+      "install": {
+        "git": "https://github.com/EricZimmerman/PECmd.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "photorec",
+      "category": "incident-response",
+      "description": "Partition and file recovery",
+      "check_cmd": "photorec",
+      "install": {
+        "apt": "testdisk"
+      }
+    },
+    {
+      "name": "recmd",
+      "category": "windows-artifact-forensics",
+      "description": "Command-line Windows Registry analysis and batch-processing tool.",
+      "check_cmd": "recmd",
+      "install": {
+        "git": "https://github.com/EricZimmerman/RECmd.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "rkhunter",
+      "category": "incident-response",
+      "description": "Rootkit detection",
+      "check_cmd": "rkhunter",
+      "install": {
+        "apt": "rkhunter"
+      }
+    },
+    {
+      "name": "shellbags-explorer",
+      "category": "windows-artifact-forensics",
+      "description": "GUI for inspecting Windows ShellBags forensic artefacts.",
+      "check_cmd": "shellbags-explorer",
+      "install": {
+        "git": "https://github.com/EricZimmerman/ShellBagsExplorer.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "steghide",
+      "category": "incident-response",
+      "description": "Steganography detection and extraction",
+      "check_cmd": "steghide",
+      "install": {
+        "apt": "steghide"
+      }
+    },
+    {
+      "name": "stegseek",
+      "category": "incident-response",
+      "description": "Steganography detection and extraction",
+      "check_cmd": "stegseek",
+      "install": {
+        "apt": "stegseek"
+      }
+    },
+    {
+      "name": "kapefiles",
+      "category": "incident-response",
+      "description": "Target and module definitions used by the KAPE forensic artifact collection tool.",
+      "check_cmd": "kapefiles",
+      "install": {
+        "git": "https://github.com/EricZimmerman/KapeFiles.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "regripper",
+      "category": "windows-artifact-forensics",
+      "description": "Tool for extracting and interpreting data from Windows Registry hives.",
+      "check_cmd": "regripper",
+      "install": {
+        "apt": "regripper"
+      }
+    },
+    {
+      "name": "loki",
+      "category": "incident-response",
+      "description": "Simple IOC and incident-response scanner for compromised host indicators.",
+      "check_cmd": "loki",
+      "install": {
+        "git": "https://github.com/Neo23x0/Loki.git"
+      },
+      "safety_notes": "No verified package - apt has a same-named but unrelated package (apt 'loki' is a genetics linkage-analysis tool, unrelated), deliberately avoided. Cloned from source; follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "fenrir",
+      "category": "incident-response",
+      "description": "Lightweight bash-based IOC scanner for Linux/Unix incident response.",
+      "check_cmd": "fenrir",
+      "install": {
+        "git": "https://github.com/Neo23x0/Fenrir.git"
+      },
+      "safety_notes": "No verified package - apt has a same-named but unrelated package (apt 'fenrir' is a screen reader, unrelated), deliberately avoided. Cloned from source; follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "jlecmd",
+      "category": "windows-artifact-forensics",
+      "description": "Parses Windows jump list files for forensic timeline artifacts.",
+      "check_cmd": "jlecmd",
+      "install": {
+        "git": "https://github.com/EricZimmerman/JLECmd.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "lecmd",
+      "category": "windows-artifact-forensics",
+      "description": "Parses Windows shortcut (.lnk) files for forensic artifacts.",
+      "check_cmd": "lecmd",
+      "install": {
+        "git": "https://github.com/EricZimmerman/LECmd.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "volatility",
+      "category": "memory-forensics",
+      "description": "Original Volatility memory-forensics framework (Python 2).",
+      "check_cmd": "volatility",
+      "install": {
+        "git": "https://github.com/volatilityfoundation/volatility.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "rekall",
+      "category": "memory-forensics",
+      "description": "Advanced memory forensics and incident-response framework.",
+      "check_cmd": "rekall",
+      "install": {
+        "git": "https://github.com/google/rekall.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "turbinia",
+      "category": "incident-response",
+      "description": "Automates running forensic tools against evidence at scale.",
+      "check_cmd": "turbinia",
+      "install": {
+        "pip": "turbinia"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "dfir-iris",
+      "category": "incident-response-platform",
+      "description": "Collaborative incident-response case-management platform.",
+      "check_cmd": "dfir-iris",
+      "install": {
+        "git": "https://github.com/dfir-iris/iris-web.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "thehive",
+      "category": "incident-response-platform",
+      "description": "Scalable, open-source security incident-response platform.",
+      "check_cmd": "thehive",
+      "install": {
+        "git": "https://github.com/TheHive-Project/TheHive.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "cortex",
+      "category": "incident-response",
+      "description": "Observable analysis and active-response engine that pairs with TheHive and MISP.",
+      "check_cmd": "cortex",
+      "install": {
+        "git": "https://github.com/TheHive-Project/Cortex.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "hindsight",
+      "category": "incident-response",
+      "description": "Parses and analyses Chrome/Chromium browser history artifacts for forensics.",
+      "check_cmd": "hindsight",
+      "install": {
+        "pip": "hindsight"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "uac",
+      "category": "incident-response",
+      "description": "Live-response forensic artifact collection tool for Unix-like systems.",
+      "check_cmd": "uac",
+      "install": {
+        "git": "https://github.com/tclahr/uac.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "cdqr",
+      "category": "incident-response",
+      "description": "Cold Disk Quick Response tool that wraps Plaso for rapid forensic triage.",
+      "check_cmd": "cdqr",
+      "install": {
+        "git": "https://github.com/orlikoski/CDQR.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "arkime",
+      "category": "siem-threat-hunting",
+      "description": "Large-scale full-packet capture, indexing and network investigation platform.",
+      "check_cmd": "arkime",
+      "install": {
+        "git": "https://github.com/arkime/arkime.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "crowdsec",
+      "category": "siem-threat-hunting",
+      "description": "Collaborative behaviour-detection engine and security decision system.",
+      "check_cmd": "crowdsec",
+      "install": {
+        "apt": "crowdsec"
+      }
+    },
+    {
+      "name": "elastalert-2",
+      "category": "siem-threat-hunting",
+      "description": "Rule-based alerting engine for Elasticsearch/OpenSearch data.",
+      "check_cmd": "elastalert-create-index",
+      "install": {
+        "pip": "elastalert2"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "evebox",
+      "category": "siem-threat-hunting",
+      "description": "Web interface for reviewing and triaging Suricata EVE events.",
+      "check_cmd": "evebox",
+      "install": {
+        "git": "https://github.com/jasonish/evebox.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "fleet",
+      "category": "siem-threat-hunting",
+      "description": "Endpoint management and osquery-based device visibility platform.",
+      "check_cmd": "fleet",
+      "install": {
+        "git": "https://github.com/fleetdm/fleet.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "graylog",
+      "category": "siem-threat-hunting",
+      "description": "Centralised log management and security-event search platform.",
+      "check_cmd": "graylog",
+      "install": {
+        "git": "https://github.com/Graylog2/graylog2-server.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "malcolm",
+      "category": "siem-threat-hunting",
+      "description": "CISA network traffic analysis suite built around Zeek and packet capture.",
+      "check_cmd": "malcolm",
+      "install": {
+        "git": "https://github.com/cisagov/Malcolm.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "opensearch",
+      "category": "siem-threat-hunting",
+      "description": "Open search and analytics engine used to build security-log pipelines.",
+      "check_cmd": "opensearch",
+      "install": {
+        "git": "https://github.com/opensearch-project/OpenSearch.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "opensearch-security-analytics",
+      "category": "siem-threat-hunting",
+      "description": "Threat detection and security analytics for OpenSearch data.",
+      "check_cmd": "opensearch-security-analytics",
+      "install": {
+        "git": "https://github.com/opensearch-project/security-analytics.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "osquery",
+      "category": "siem-threat-hunting",
+      "description": "SQL-based endpoint visibility and investigation across operating systems.",
+      "check_cmd": "osqueryi",
+      "install": {
+        "apt_repo": {
+          "key_url": "https://pkg.osquery.io/deb/pubkey.gpg",
+          "repo": "deb [signed-by={keyring}] https://pkg.osquery.io/deb deb main",
+          "package": "osquery"
+        }
+      },
+      "safety_notes": "Not in the Ubuntu archive; adds osquery's own official apt repository first (its signing key is verified before the repository is enabled)."
+    },
+    {
+      "name": "prelude-manager",
+      "category": "siem-threat-hunting",
+      "description": "Security event collection and normalisation component for Prelude SIEM.",
+      "check_cmd": "prelude-manager",
+      "install": {
+        "apt": "prelude-manager"
+      }
+    },
+    {
+      "name": "rita",
+      "category": "siem-threat-hunting",
+      "description": "Network traffic analytics for identifying beaconing and suspicious patterns.",
+      "check_cmd": "rita",
+      "install": {
+        "git": "https://github.com/activecm/rita.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "security-onion",
+      "category": "siem-threat-hunting",
+      "description": "Integrated platform for network security monitoring and threat hunting.",
+      "check_cmd": "security-onion",
+      "install": {
+        "git": "https://github.com/Security-Onion-Solutions/securityonion.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "sigma-cli",
+      "category": "siem-threat-hunting",
+      "description": "Converts Sigma detection rules into queries for supported SIEM backends.",
+      "check_cmd": "sigma",
+      "install": {
+        "pip": "sigma-cli"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "snort-3",
+      "category": "siem-threat-hunting",
+      "description": "Network intrusion detection and prevention engine with extensible inspection.",
+      "check_cmd": "snort",
+      "install": {
+        "apt": "snort"
+      },
+      "safety_notes": "Ubuntu's `snort` apt package has historically lagged behind and may install Snort 2.x rather than Snort 3 - check `snort -V` after install; build from source per the project's own docs if you specifically need Snort 3."
+    },
+    {
+      "name": "stenographer",
+      "category": "siem-threat-hunting",
+      "description": "High-speed full-packet capture system for network investigations.",
+      "check_cmd": "stenographer",
+      "install": {
+        "apt": "stenographer"
+      }
+    },
+    {
+      "name": "strelka",
+      "category": "siem-threat-hunting",
+      "description": "Scalable file analysis and scanning system for security operations.",
+      "check_cmd": "strelka",
+      "install": {
+        "git": "https://github.com/target/strelka.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "suricata",
+      "category": "siem-threat-hunting",
+      "description": "High-performance network IDS, IPS and network security monitoring engine.",
+      "check_cmd": "suricata",
+      "install": {
+        "apt": "suricata"
+      }
+    },
+    {
+      "name": "suricata-update",
+      "category": "siem-threat-hunting",
+      "description": "Fetches, manages and updates Suricata detection rule sources.",
+      "check_cmd": "suricata-update",
+      "install": {
+        "apt": "suricata-update"
+      }
+    },
+    {
+      "name": "sysmon",
+      "category": "siem-threat-hunting",
+      "description": "Windows system activity monitoring with detailed event telemetry.",
+      "check_cmd": "sysmon",
+      "install": {
+        "git": "https://github.com/Sysinternals/SysmonForLinux.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "tenzir",
+      "category": "siem-threat-hunting",
+      "description": "Security data pipeline for collecting, transforming and querying telemetry.",
+      "check_cmd": "tenzir",
+      "install": {
+        "git": "https://github.com/tenzir/tenzir.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "wazuh",
+      "category": "siem-threat-hunting",
+      "description": "Open-source security monitoring, endpoint detection and SIEM platform.",
+      "check_cmd": "wazuh",
+      "install": {
+        "git": "https://github.com/wazuh/wazuh.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "zeek",
+      "category": "siem-threat-hunting",
+      "description": "Network security monitoring framework that produces rich protocol and activity logs.",
+      "check_cmd": "zeek",
+      "install": {
+        "git": "https://github.com/zeek/zeek.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "elastic-detection-rules",
+      "category": "siem-threat-hunting",
+      "description": "Community-maintained detection rules used by Elastic Security for threat hunting.",
+      "check_cmd": "elastic-detection-rules",
+      "install": {
+        "git": "https://github.com/elastic/detection-rules.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "sigma",
+      "category": "siem-threat-hunting",
+      "description": "Generic, open signature format for describing log-based detection rules.",
+      "check_cmd": "sigma",
+      "install": {
+        "git": "https://github.com/SigmaHQ/sigma.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "helk",
+      "category": "siem-threat-hunting",
+      "description": "Hunting ELK stack built for threat-hunting and security analytics research.",
+      "check_cmd": "helk",
+      "install": {
+        "git": "https://github.com/Cyb3rWard0g/HELK.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "detectionlab",
+      "category": "siem-threat-hunting",
+      "description": "Vagrant/Packer lab environment pre-built for testing detection engineering.",
+      "check_cmd": "detectionlab",
+      "install": {
+        "git": "https://github.com/clong/DetectionLab.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "ossec",
+      "category": "siem-threat-hunting",
+      "description": "Open-source host-based intrusion detection system with log analysis and alerting.",
+      "check_cmd": "ossec",
+      "install": {
+        "git": "https://github.com/ossec/ossec-hids.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "mozdef",
+      "category": "siem-threat-hunting",
+      "description": "Mozilla's security incident-handling and automation platform.",
+      "check_cmd": "mozdef",
+      "install": {
+        "git": "https://github.com/mozilla/MozDef.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "ail-framework",
+      "category": "threat-intel",
+      "description": "Analyses information leaks, dark-web data and open-source intelligence streams.",
+      "check_cmd": "ail-framework",
+      "install": {
+        "git": "https://github.com/CIRCL/AIL-framework.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "att-ck-flow",
+      "category": "threat-intel",
+      "description": "Represents and visualises adversary attack flows using structured ATT&CK data.",
+      "check_cmd": "att-ck-flow",
+      "install": {
+        "git": "https://github.com/center-for-threat-informed-defense/attack-flow.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "att-ck-workbench",
+      "category": "threat-intel",
+      "description": "Web application for creating and maintaining ATT&CK knowledge bases.",
+      "check_cmd": "att-ck-workbench",
+      "install": {
+        "git": "https://github.com/center-for-threat-informed-defense/attack-workbench-rest-api.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "intelmq",
+      "category": "threat-intel",
+      "description": "Collects, processes and exchanges security intelligence feeds.",
+      "check_cmd": "intelmqctl",
+      "install": {
+        "pip": "intelmq"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "intelowl",
+      "category": "threat-intel",
+      "description": "Aggregates threat-intelligence analyzers and enrichment services.",
+      "check_cmd": "intelowl",
+      "install": {
+        "git": "https://github.com/intelowlproject/IntelOwl.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "malware-database",
+      "category": "threat-intel",
+      "description": "Malware repository and metadata platform for sample research and collaboration.",
+      "check_cmd": "malware-database",
+      "install": {
+        "git": "https://github.com/CERT-Polska/mwdb-core.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "misp",
+      "category": "threat-intel",
+      "description": "Open-source platform for sharing, storing and correlating threat-intelligence indicators.",
+      "check_cmd": "misp",
+      "install": {
+        "git": "https://github.com/MISP/MISP.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "misp-modules",
+      "category": "threat-intel",
+      "description": "Enrichment, import and export modules for the MISP threat-intelligence platform.",
+      "check_cmd": "misp-modules",
+      "install": {
+        "pip": "misp-modules"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "mitre-att-ck-navigator",
+      "category": "threat-intel",
+      "description": "Visualises and annotates ATT&CK techniques for threat-informed defence.",
+      "check_cmd": "mitre-att-ck-navigator",
+      "install": {
+        "git": "https://github.com/mitre-attack/attack-navigator.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "opencti",
+      "category": "threat-intel",
+      "description": "Knowledge-management platform for cyber threat intelligence and observables.",
+      "check_cmd": "opencti",
+      "install": {
+        "git": "https://github.com/OpenCTI-Platform/opencti.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "opentaxii",
+      "category": "threat-intel",
+      "description": "TAXII server implementation for sharing cyber threat intelligence.",
+      "check_cmd": "opentaxii",
+      "install": {
+        "git": "https://github.com/EclecticIQ/OpenTAXII.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "stix-2-python",
+      "category": "threat-intel",
+      "description": "Python library for creating, parsing and validating STIX threat-intelligence objects.",
+      "check_cmd": "stix-2-python",
+      "install": {
+        "pip": "stix2"
+      }
+    },
+    {
+      "name": "stix-shifter",
+      "category": "threat-intel",
+      "description": "Federated search translating STIX patterns to security data-source queries.",
+      "check_cmd": "stix-shifter",
+      "install": {
+        "pip": "stix-shifter"
+      },
+      "safety_notes": "No distro package; installed from PyPI into its own virtualenv (its commands are linked into /usr/local/bin)."
+    },
+    {
+      "name": "taxii-2-client",
+      "category": "threat-intel",
+      "description": "Client library for exchanging cyber threat intelligence over TAXII 2.",
+      "check_cmd": "taxii-2-client",
+      "install": {
+        "pip": "taxii2-client"
+      }
+    },
+    {
+      "name": "threatingestor",
+      "category": "threat-intel",
+      "description": "Collects threat-intelligence indicators from feeds and online sources.",
+      "check_cmd": "threatingestor",
+      "install": {
+        "git": "https://github.com/InQuest/ThreatIngestor.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "vectr",
+      "category": "threat-intel",
+      "description": "Tracks purple-team exercises, adversary emulation and defensive validation results.",
+      "check_cmd": "vectr",
+      "install": {
+        "git": "https://github.com/SecurityRiskAdvisors/VECTR.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "yeti",
+      "category": "threat-intel",
+      "description": "Threat-intelligence repository for tracking observables, campaigns and TTPs.",
+      "check_cmd": "yeti",
+      "install": {
+        "git": "https://github.com/yeti-platform/yeti.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "mitreattack-python",
+      "category": "threat-intel",
+      "description": "Python library for working with MITRE ATT&CK data in STIX format.",
+      "check_cmd": "mitreattack-python",
+      "install": {
+        "pip": "mitreattack-python"
+      }
+    },
+    {
+      "name": "dett-ct",
+      "category": "threat-intel",
+      "description": "Maps detection and data-source visibility to the MITRE ATT&CK framework.",
+      "check_cmd": "dett-ct",
+      "install": {
+        "git": "https://github.com/rabobank-cdc/DeTTECT.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    },
+    {
+      "name": "sysmon-modular",
+      "category": "threat-intel",
+      "description": "Modular Sysmon configuration mapped to MITRE ATT&CK techniques.",
+      "check_cmd": "sysmon-modular",
+      "install": {
+        "git": "https://github.com/olafhartong/sysmon-modular.git"
+      },
+      "safety_notes": "No verified package for this tool; cloned from source into /opt/mergexcybe/tools/ - follow the repository's own README for build/run instructions."
+    }
+  ]
+}
