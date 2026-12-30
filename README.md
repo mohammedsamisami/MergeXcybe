@@ -57,7 +57,7 @@ Instead of switching between specialised security distributions, you get one pla
 | **Registration ID** | 404671 |
 | **Licence** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (open access) |
 
-**Authors:** Mohammed Abdul Mueed, Mohammed Sami, Syed Maqsood ul Hassan, Shahid Patel, Shaziya Anjum  
+**Authors:** Mohammed Sami 
 **Affiliation:** Navodaya Institute of Technology
 
 📄 **[Read online](https://www.ijcrt.org/viewpaperforall.php?paper=IJCRT2612863)** • ⬇️ **[Download PDF](https://ijcrt.org/papers/IJCRT2612863.pdf)**
