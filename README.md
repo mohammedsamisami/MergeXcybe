@@ -1,95 +1,123 @@
-# MergeXcybe
-
 <p align="center">
-  <strong>A Unified Linux Cybersecurity Toolkit</strong>
+  <img src="assets/banner.svg" alt="MergeXcybe: A Unified Linux Cybersecurity Toolkit" width="100%">
 </p>
 
 <p align="center">
-  Automate the setup and management of security tools across Penetration Testing, Digital Forensics, and Reverse Engineering.
+  <strong>Automate the setup and management of security tools for Penetration Testing, Digital Forensics and Reverse Engineering.</strong>
 </p>
 
 <p align="center">
-  <a href="https://github.com/mohammedsamisami/MergeXcybe">GitHub Repository</a> •
+  <a href="https://www.ijcrt.org/viewpaperforall.php?paper=IJCRT2612863"><img src="https://img.shields.io/badge/Research-IJCRT2612863-00ff9c?style=for-the-badge&labelColor=0d1117" alt="Published research"></a>
+  <img src="https://img.shields.io/badge/Catalogue-669%20tools-00ff9c?style=for-the-badge&labelColor=0d1117" alt="669 catalogued tools">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-00ff9c?style=for-the-badge&logo=python&logoColor=white&labelColor=0d1117" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Platform-Linux-00ff9c?style=for-the-badge&logo=linux&logoColor=white&labelColor=0d1117" alt="Linux">
+  <img src="https://img.shields.io/badge/Interface-CLI%20%7C%20TUI-00ff9c?style=for-the-badge&labelColor=0d1117" alt="CLI and TUI">
+  <img src="https://img.shields.io/badge/Status-Active%20Development-00ff9c?style=for-the-badge&labelColor=0d1117" alt="Active development">
+</p>
+
+<p align="center">
+  <a href="#-research-publication">Research</a> •
+  <a href="#-quick-start">Quick Start</a> •
+  <a href="#-commands">Commands</a> •
+  <a href="#-terminal-dashboard">Dashboard</a> •
+  <a href="#-architecture">Architecture</a> •
   <a href="https://github.com/mohammedsamisami/Payloads">Payload Library</a>
 </p>
 
-![Python](https://img.shields.io/badge/Python-3-blue?logo=python)
-![Platform](https://img.shields.io/badge/Platform-Linux-green?logo=linux)
-![Interface](https://img.shields.io/badge/Interface-CLI%20%7C%20TUI-purple)
-![Status](https://img.shields.io/badge/Status-Active%20Development-orange)
+> [!IMPORTANT]
+> 📄 **MergeXcybe is published research.** Read the peer-reviewed paper in IJCRT, December 2026: **[IJCRT2612863](https://www.ijcrt.org/viewpaperforall.php?paper=IJCRT2612863)**
 
 ---
 
-## Overview
+## `>` Overview
 
-**MergeXcybe** is an open-source cybersecurity toolkit designed to transform supported Linux distributions into an organised security research and testing environment.
+**MergeXcybe** is an open-source cybersecurity toolkit that turns a supported Linux distribution into an organised security research and testing environment.
 
-Instead of switching between multiple specialised security distributions, MergeXcybe provides a unified platform for installing, managing, and accessing security tools through a command-line interface (CLI) and an interactive terminal dashboard (TUI).
+Instead of switching between specialised security distributions, you get one platform to install, manage and access security tools through a command-line interface (CLI) and an interactive terminal dashboard (TUI), while keeping the flexibility of a general-purpose Linux system.
 
-The project focuses on three core domains:
+| Domain | Focus | Catalogued tools |
+|---|---|---:|
+| 🔴 **Penetration Testing** | Reconnaissance, vulnerability assessment and security testing | 484 |
+| 🔵 **Digital Forensics** | Digital evidence examination and forensic investigation | 107 |
+| 🟣 **Reverse Engineering** | Static and dynamic analysis of software and binaries | 78 |
 
-- **Penetration Testing** – Reconnaissance, vulnerability assessment, and security testing.
-- **Digital Forensics** – Digital evidence examination and forensic investigation.
-- **Reverse Engineering** – Static and dynamic analysis of software and binaries.
+<sub>Counts as reported in the research paper (December 2026). Some entries are source checkouts only.</sub>
 
-MergeXcybe aims to simplify cybersecurity lab deployment while maintaining the flexibility of a general-purpose Linux environment.
+## `>` Research Publication
 
-## Project Status
+### MergeXcybe: A Manifest-Driven Framework for Building a Cybersecurity Lab on a General-Purpose Linux Distribution
 
-MergeXcybe currently includes:
-
-- Automated Linux installation and environment setup.
-- Unified command-line interface.
-- Interactive Textual-based terminal dashboard.
-- Domain-based security tool manifests.
-- Tool installation, update, and execution management.
-- Isolated Python environments for Python-based tools.
-- GRC frameworks and cybersecurity resource libraries.
-- External payload library integration.
-- Installation hardening and automated test coverage.
-
-The project is under active development. Additional modules and capabilities are planned for future releases.
-
-## Supported Domains
-
-| Domain | Description |
+| Detail | Information |
 |---|---|
-| Penetration Testing | Security assessment and vulnerability testing |
-| Digital Forensics | Digital investigation and evidence analysis |
-| Reverse Engineering | Static and dynamic software analysis |
+| **Journal** | International Journal of Creative Research Thoughts (IJCRT) |
+| **ISSN** | 2320-2882 |
+| **Volume / Issue** | 14 / 12, December 2026 |
+| **Pages** | i361–i372 |
+| **Paper ID** | IJCRT2612863 |
+| **Registration ID** | 404671 |
+| **Licence** | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (open access) |
 
-## Supported Linux Distributions
+**Authors:** Mohammed Abdul Mueed, Mohammed Sami, Syed Maqsood ul Hassan, Shahid Patel, Shaziya Anjum  
+**Affiliation:** Navodaya Institute of Technology
 
-- Ubuntu
-- Debian
-- Fedora
-- Linux Mint
+📄 **[Read online](https://www.ijcrt.org/viewpaperforall.php?paper=IJCRT2612863)** • ⬇️ **[Download PDF](https://ijcrt.org/papers/IJCRT2612863.pdf)**
 
-**Primary installation documentation:** Ubuntu 24.04 LTS.
+<details>
+<summary><b>Cite this work (IEEE and BibTeX)</b></summary>
 
-## Features
+**IEEE**
 
-- **Unified Security Environment:** Manage tools across three cybersecurity domains.
-- **Automated Installation:** Install security tools through a centralised installer.
-- **Interactive Dashboard:** Navigate tools through a Textual terminal interface.
-- **Command-Line Interface:** Perform tool management directly from the terminal.
-- **Isolated Python Environments:** Reduce dependency conflicts between Python-based tools.
-- **Resource-Limited Execution:** Run supported commands with configurable CPU, memory, and time limits.
-- **GRC Library:** Browse cybersecurity governance, risk, and compliance frameworks.
-- **Resource Library:** Access curated security documentation and learning resources.
-- **Audit Logging:** Maintain records of supported tool execution activities.
+```text
+M. A. Mueed, M. Sami, S. M. U. Hassan, S. Patel, and S. Anjum, "MergeXcybe: A
+manifest-driven framework for building a cybersecurity lab on a general-purpose
+Linux distribution," International Journal of Creative Research Thoughts (IJCRT),
+vol. 14, no. 12, pp. i361-i372, Dec. 2026.
+```
 
-## Installation
+**BibTeX**
 
-### Requirements
+```bibtex
+@article{mergexcybe2026,
+  author  = {Mueed, Mohammed Abdul and Sami, Mohammed and Hassan, Syed Maqsood ul and Patel, Shahid and Anjum, Shaziya},
+  title   = {{MergeXcybe}: A Manifest-Driven Framework for Building a Cybersecurity Lab on a General-Purpose Linux Distribution},
+  journal = {International Journal of Creative Research Thoughts},
+  volume  = {14},
+  number  = {12},
+  pages   = {i361--i372},
+  year    = {2026},
+  month   = dec,
+  issn    = {2320-2882},
+  url     = {https://www.ijcrt.org/viewpaperforall.php?paper=IJCRT2612863}
+}
+```
 
-- A supported Linux distribution.
-- Python 3.
-- Git.
-- Internet connectivity.
-- Root privileges for system-level tool installation.
+</details>
 
-### Quick Start
+## `>` Features
+
+| Feature | What you get |
+|---|---|
+| **Unified environment** | Manage tools across three security domains |
+| **Automated installation** | Set up tools through a centralised installer |
+| **CLI and TUI** | Work from the command line or a Textual dashboard |
+| **Domain manifests** | Tools are defined in JSON files per domain |
+| **Python isolation** | Separate environments reduce dependency conflicts |
+| **Resource limits** | Configurable CPU, memory and time limits |
+| **Audit logging** | Records of supported tool execution |
+| **Libraries** | GRC frameworks, learning resources and payloads |
+| **Hardened installer** | Handles common failures, with automated tests |
+
+## `>` Screenshots
+
+| Dashboard | Tool Registry |
+|:---:|:---:|
+| <img src="https://ijcrt.org/html/IJCRT2612863-f3.jpg" alt="Dashboard with total, installed, missing and running counts" width="100%"> | <img src="https://ijcrt.org/html/IJCRT2612863-f4.jpg" alt="Tool registry showing installed, cloned and missing tools" width="100%"> |
+
+<sub>Figures 3 and 4 from the published paper.</sub>
+
+## `$` Quick Start
+
+**Requirements:** a supported Linux distribution, Python 3.10+, Git, an internet connection and root privileges for system-level installation.
 
 ```bash
 git clone https://github.com/mohammedsamisami/MergeXcybe.git
@@ -97,70 +125,40 @@ cd MergeXcybe
 sudo ./install.sh
 ```
 
-### Installer Operations
+**Supported:** Ubuntu · Debian · Fedora · Linux Mint  
+**Primary installation documentation:** Ubuntu 24.04 LTS
 
-The installer will:
+> [!TIP]
+> A full installation makes many changes to the system. A virtual machine with a snapshot is recommended.
 
-1. Detect your distribution and package manager.
-2. Install core build dependencies.
-3. Create the `/opt/mergexcybe/` directory structure.
-4. Install the `mergexcybe` CLI in its isolated virtual environment.
-5. Clone the community payload library.
-6. Install tools registered in `mergexcybe/domains/*.json`.
+<details>
+<summary><b>What the installer does</b></summary>
 
-The installer is designed to be rerunnable. Existing installations and cloned repositories are handled without unnecessarily repeating completed work.
+1. Detects your distribution and package manager.
+2. Installs core build dependencies.
+3. Creates the `/opt/mergexcybe/` directory structure.
+4. Installs the `mergexcybe` CLI in its own virtual environment.
+5. Clones the community payload library.
+6. Installs tools registered in `mergexcybe/domains/*.json`.
 
-## Command-Line Interface (CLI)
+The script continues only after you accept the legal and ethical use disclaimer. It is designed to be rerunnable, and handles existing installations and cloned repositories without repeating completed work.
 
-```bash
-mergexcybe list
-mergexcybe list --domain pentest
-mergexcybe install nmap
-mergexcybe run nmap -sV target.com
-mergexcybe update
-mergexcybe
-```
+</details>
+
+## `$` Commands
 
 | Command | Description |
 |---|---|
-| `mergexcybe list` | List available tools and installation status |
-| `mergexcybe list --domain pentest` | Filter tools by domain |
-| `mergexcybe install nmap` | Install a specific tool |
-| `mergexcybe run nmap -sV target.com` | Execute a tool with resource limits |
-| `mergexcybe update` | Update installed tools |
 | `mergexcybe` | Launch the interactive dashboard |
+| `mergexcybe list` | List tools and installation status |
+| `mergexcybe list --domain pentest` | Filter by domain: `pentest`, `forensics`, `reversing` |
+| `mergexcybe install nmap` | Install a specific tool |
+| `mergexcybe run nmap -sV scanme.nmap.org` | Run a tool with resource limits |
+| `mergexcybe update` | Update installed tools |
 
-Supported domain filters: `pentest`, `forensics`, and `reversing`.
+## `>` Terminal Dashboard
 
-## Interactive Terminal Dashboard (TUI)
-
-Running `mergexcybe` without a subcommand launches the Textual-based terminal dashboard.
-
-The dashboard provides:
-
-- Centralised security tool registry.
-- Domain-based navigation.
-- Tool installation and reinstallation.
-- Tool updates and status refresh.
-- External terminal launching.
-- In-dashboard execution with live output.
-- Configurable CPU, memory, and timeout limits.
-- Payload library browser.
-- GRC frameworks library.
-- Cybersecurity resources library.
-- Process management and audit logging.
-
-The dashboard uses the same backend and tool manifests as the CLI.
-
-### Running the TUI in Development
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-export MERGEXCYBE_HOME="$PWD/.mergexcybe-dev"
-python -m mergexcybe.tui.app
-```
+Run `mergexcybe` with no subcommand to open the Textual dashboard. It uses the same backend and tool manifests as the CLI.
 
 To launch the installed dashboard with administrative privileges:
 
@@ -168,126 +166,119 @@ To launch the installed dashboard with administrative privileges:
 sudo "$(command -v mergexcybe)" --no-banner
 ```
 
-### Launching Security Tools
+**Inside the dashboard you can:**
 
-1. Press `2` to open the tool registry.
-2. Press `3`, `4`, or `5` to open a specific domain.
-3. Use the search box or arrow keys to find a tool.
-4. Select a tool and press `Enter` to open it in a terminal window.
+- Browse the tool registry by domain and search for tools
+- Install one tool or all missing tools, reinstall and update
+- View installation output and track status
+- Open tools in an external terminal, or run them in the dashboard with live output
+- Browse the payload, GRC and resources libraries
+- Manage running processes and keep audit logs
 
-The dashboard can launch tools in separate terminal windows or fall back to the current terminal when a graphical terminal is unavailable.
+### Launch a tool
 
-### Executing Tools with Resource Limits
+1. Press <kbd>2</kbd> to open the tool registry, or <kbd>3</kbd>, <kbd>4</kbd>, <kbd>5</kbd> for a domain.
+2. Use the search box or arrow keys to find a tool.
+3. Press <kbd>Enter</kbd> to open it in a terminal window.
 
-Select a tool, press `d`, and choose **RUN HERE**.
+If no graphical terminal is available, the dashboard falls back to the current terminal.
 
-The execution dialog supports:
+### Run with resource limits
 
-- Configurable CPU limits.
-- Configurable memory limits.
-- Execution timeouts.
-- Live stdout and stderr output.
-- Process termination.
-- Execution audit logging.
+Select a tool, press <kbd>d</kbd> and choose **RUN HERE**. You can set limits, watch stdout and stderr, and stop the process.
 
-Default limits:
-
-| Resource | Default |
+| Resource | Default limit |
 |---|---:|
-| CPU limit | 300 seconds |
-| Memory limit | 1024 MB |
+| CPU time | 300 seconds |
+| Memory | 1024 MB |
 | Timeout | 600 seconds |
 
-Arguments are passed directly to the executable rather than through a shell.
+Arguments are passed directly to the executable, not through a shell.
 
-### Managing Tool Installation
+> [!NOTE]
+> Tools opened in a separate terminal window run as normal commands, without these limits.
 
-The dashboard supports:
+### Stop a process
 
-- Installing individual tools.
-- Installing all missing tools.
-- Reinstalling existing tools.
-- Updating installed tools.
-- Viewing installation output.
-- Tracking installation status.
+- <kbd>Ctrl</kbd>+<kbd>C</kbd> stops tools in external terminals.
+- **STOP PROCESS** or <kbd>s</kbd> stops dashboard-managed jobs.
+- <kbd>Esc</kbd> returns to the previous screen. Running jobs can be reopened from **Activity**.
 
-System-level package installation requires root privileges.
+<details>
+<summary><b>⌨️ All keyboard shortcuts</b></summary>
 
-### Process Management
+| Key | Action | Key | Action |
+|:---:|---|:---:|---|
+| <kbd>1</kbd> | Dashboard | <kbd>r</kbd> | Refresh status |
+| <kbd>2</kbd> | Tool Registry | <kbd>i</kbd> | Install missing tools |
+| <kbd>3</kbd> | Penetration Testing | <kbd>u</kbd> | Update installed tools |
+| <kbd>4</kbd> | Digital Forensics | <kbd>p</kbd> | Payload library |
+| <kbd>5</kbd> | Reverse Engineering | <kbd>g</kbd> | GRC library |
+| <kbd>/</kbd> | Search | <kbd>e</kbd> | Resources library |
+| <kbd>Enter</kbd> | Select or open | <kbd>s</kbd> | Stop running process |
+| <kbd>d</kbd> | Tool details | <kbd>c</kbd> | Clear console |
+| <kbd>Esc</kbd> | Go back | <kbd>q</kbd> | Quit |
 
-Tools running in the dashboard can be stopped through the execution console.
+</details>
 
-- `Ctrl+C` stops tools running in external terminals.
-- `STOP PROCESS` or `s` stops dashboard-managed jobs.
-- `Esc` returns to the previous screen.
-- Running jobs can be reopened through the Activity section.
+## `>` GRC and Resources Libraries
 
-### Keyboard Shortcuts
+Two read-only reference libraries are built into the dashboard. Browse by category, entry and details, with links to official documentation.
 
-| Key | Action |
-|---|---|
-| `1` | Dashboard |
-| `2` | Tool Registry |
-| `3` | Penetration Testing |
-| `4` | Digital Forensics |
-| `5` | Reverse Engineering |
-| `/` | Search |
-| `Enter` | Select or open |
-| `d` | Tool details |
-| `r` | Refresh status |
-| `i` | Install missing tools |
-| `u` | Update installed tools |
-| `p` | Payload library |
-| `g` | GRC library |
-| `e` | Resources library |
-| `q` | Quit |
-| `s` | Stop running process |
-| `c` | Clear console |
-| `Esc` | Go back |
+<details>
+<summary><b>Governance, Risk and Compliance</b></summary>
 
-## GRC and Resources Libraries
+- NIST AI Risk Management Framework
+- MITRE ATLAS
+- EU AI Act
+- NIST Cybersecurity Framework
+- NIST SP 800 series
+- ISO 27001, ISO 27002 and ISO 31000
+- CIS Controls
+- NIST Privacy Framework
+- India Digital Personal Data Protection Act
 
-MergeXcybe includes two read-only reference libraries accessible through the dashboard.
+</details>
 
-### Governance, Risk and Compliance (GRC)
+<details>
+<summary><b>Cybersecurity resources</b></summary>
 
-The GRC library includes references to:
+- Free cybersecurity books
+- OWASP documentation
+- HackTricks
+- PayloadsAllTheThings
+- Security research repositories
+- Curated cybersecurity resource collections
 
-- NIST AI Risk Management Framework.
-- MITRE ATLAS.
-- EU AI Act.
-- NIST Cybersecurity Framework.
-- NIST SP 800 series.
-- ISO 27001, ISO 27002 and ISO 31000.
-- CIS Controls.
-- NIST Privacy Framework.
-- India Digital Personal Data Protection Act.
+</details>
 
-### Cybersecurity Resources
+## `>` Architecture
 
-The resources library provides access to:
+```mermaid
+flowchart LR
+    U([User]) --> CLI["CLI (Click)"]
+    U --> TUI["Dashboard (Textual)"]
+    CLI --> CORE{{Core modules}}
+    TUI --> CORE
+    M[("Domain manifests")] --> CORE
+    CORE --> I[Installer]
+    CORE --> R[Runner]
+    I --> S[System packages]
+    I --> P[Isolated Python venvs]
+    R --> L[("SQLite audit log")]
 
-- Free cybersecurity books.
-- OWASP documentation.
-- HackTricks.
-- PayloadsAllTheThings.
-- Security research repositories.
-- Curated cybersecurity resource collections.
+    classDef box fill:#0d1117,stroke:#00ff9c,color:#e6edf3;
+    class U,CLI,TUI,CORE,M,I,R,S,P,L box;
+```
 
-The libraries support browsing by category, entry and details, with links to official documentation and available resources.
+### Python tool isolation
 
-## Installation Architecture
-
-MergeXcybe uses separate environments to reduce dependency conflicts.
-
-### Python Tool Isolation
-
-Python-based security tools are installed into individual virtual environments:
+Each pip-installed tool gets its own virtual environment, so its dependencies cannot interfere with the dashboard or other Python tools.
 
 ```text
 /opt/mergexcybe/
-├── venv/
-├── pytools/
+├── venv/            # main application
+├── pytools/         # one environment per Python tool
 │   ├── tool-name/
 │   └── another-tool/
 ├── tools/
@@ -296,42 +287,44 @@ Python-based security tools are installed into individual virtual environments:
 └── logs/
 ```
 
-Each Python tool receives its own environment. This prevents its dependencies from interfering with the dashboard or other Python tools.
+Distribution packages, Go programs and custom commands still change the host system.
 
-### Ubuntu 24.04 and PEP 668
+<details>
+<summary><b>Ubuntu 24.04 and PEP 668</b></summary>
 
-The installer avoids installing packages into Ubuntu's externally managed system Python.
+The installer avoids Ubuntu's externally managed system Python.
 
 - The main application uses `/opt/mergexcybe/venv/`.
-- Python security tools use isolated environments under `/opt/mergexcybe/pytools/`.
+- Python security tools use environments under `/opt/mergexcybe/pytools/`.
 - The installer does not use `--break-system-packages`.
 
-### Installation Hardening
+</details>
 
-The installer includes handling for:
+<details>
+<summary><b>Installation hardening</b></summary>
 
-- Existing Git checkouts.
-- Repository clone and update operations.
-- Isolated Python environments.
-- Third-party APT repository configuration.
-- Signing-key validation.
-- Missing toolchains.
-- Installation failure reporting.
+- Existing Git checkouts
+- Repository clone and update operations
+- Isolated Python environments
+- Third-party APT repository configuration
+- Signing-key validation
+- Missing toolchains
+- Installation failure reporting
 
-## Project Structure
+</details>
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ```text
 MergeXcybe/
-│
 ├── install.sh
 ├── README.md
 ├── CHANGELOG.md
 ├── pyproject.toml
 ├── requirements.txt
-│
 ├── mergexcybe/
 │   ├── cli.py
-│   │
 │   ├── core/
 │   │   ├── distro.py
 │   │   ├── helpers.py
@@ -341,39 +334,24 @@ MergeXcybe/
 │   │   ├── manifest.py
 │   │   ├── payloads.py
 │   │   └── runner.py
-│   │
 │   ├── domains/
 │   │   ├── forensics.json
 │   │   ├── pentest.json
 │   │   └── reversing.json
-│   │
 │   ├── library/
 │   │   ├── grc.json
 │   │   └── resources.json
-│   │
 │   ├── tui/
 │   ├── ui/
 │   └── workflows/
-│
 ├── assets/
 ├── scripts/
 └── tests/
 ```
 
-## Testing
+</details>
 
-Run the test suite from the project directory:
-
-```bash
-pip install pytest
-pytest tests
-```
-
-The tests cover backend functionality, installation helpers, tool management, dashboard interactions, banner generation and reference libraries.
-
-Linux is required for the full test suite.
-
-## Local Development
+## `$` Development
 
 ```bash
 git clone https://github.com/mohammedsamisami/MergeXcybe.git
@@ -381,28 +359,35 @@ cd MergeXcybe
 
 python3 -m venv .venv
 source .venv/bin/activate
-
 pip install -e .
 
 export MERGEXCYBE_HOME="$PWD/.mergexcybe-dev"
 
-mergexcybe --help
+mergexcybe --help                # CLI
+python -m mergexcybe.tui.app     # dashboard
 ```
 
-## Roadmap
+**Testing**
 
-Planned development includes:
+```bash
+pip install pytest
+pytest tests
+```
 
-- `mergexcybe payload` – Payload library search and management.
-- `mergexcybe encode` – Encoding and transformation utilities.
-- Docker Compose-based vulnerable lab environments.
-- `mergexcybe report generate` – Report generation in HTML and PDF formats.
-- Expanded tool coverage.
-- Additional automation and integration capabilities.
+The tests cover backend functionality, installation helpers, tool management, dashboard interactions, banner generation and reference libraries. Linux is required for the full test suite.
 
-Long-term ideas include multi-user sandboxing, encrypted cloud synchronisation, a plugin system and ARM64 support.
+## `>` Roadmap
 
-## Contributing
+- [ ] `mergexcybe payload`: payload library search and management
+- [ ] `mergexcybe encode`: encoding and transformation utilities
+- [ ] Docker Compose-based vulnerable lab environments
+- [ ] `mergexcybe report generate`: HTML and PDF reports
+- [ ] Expanded tool coverage
+- [ ] Additional automation and integrations
+
+**Long-term:** multi-user sandboxing, encrypted cloud synchronisation, a plugin system and ARM64 support.
+
+## `>` Contributing
 
 Contributions, suggestions, bug reports and feature requests are welcome.
 
@@ -412,35 +397,30 @@ Contributions, suggestions, bug reports and feature requests are welcome.
 4. Test your changes.
 5. Submit a pull request.
 
-Please ensure that contributions follow responsible security research practices.
+Please ensure contributions follow responsible security research practices.
 
-## Security
+## `!` Security and Disclaimer
 
-If you discover a security vulnerability in MergeXcybe, please report it responsibly through the repository's security reporting process rather than publicly disclosing an exploitable issue.
+If you discover a vulnerability in MergeXcybe, report it through the repository's security reporting process rather than publicly disclosing an exploitable issue.
 
-## Disclaimer
+> [!WARNING]
+> MergeXcybe is developed for educational purposes, authorised security testing, digital forensics and legitimate security research. You are responsible for complying with applicable laws and for having proper authorisation before testing any system or network.
 
-MergeXcybe is developed for educational purposes, authorised security testing, digital forensics and legitimate security research.
+## `>` Author
 
-Users are responsible for ensuring that their activities comply with applicable laws and that they have proper authorisation before testing systems or networks.
-
-## Author
-
-**Mohammed Sami**
-
+**Mohammed Sami**  
 Cybersecurity Researcher | Offensive Security & AI Agent Security
 
 - GitHub: [mohammedsamisami](https://github.com/mohammedsamisami)
 - Project: [MergeXcybe](https://github.com/mohammedsamisami/MergeXcybe)
 
-## Acknowledgements
+## `>` Acknowledgements
 
-MergeXcybe builds upon the work of the open-source cybersecurity community and the developers who maintain the tools and resources integrated into the project.
+MergeXcybe builds on the work of the open-source cybersecurity community and the developers who maintain the integrated tools and resources.
 
 ---
 
 <p align="center">
-  <strong>MergeXcybe</strong>
-  <br>
-  Unified Tools. Multiple Domains. One Linux Environment.
+  <strong>MergeXcybe</strong><br>
+  <sub><code>Unified Tools. Multiple Domains. One Linux Environment.</code></sub>
 </p>
